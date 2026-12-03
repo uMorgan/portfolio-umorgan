@@ -329,3 +329,64 @@
 @media(prefers-reduced-motion:reduce){
   [data-anim]{--q:.82}
 }
+
+/* Estúdio de Posts */
+#estudio-de-posts{scroll-margin-top:5rem}
+#track h4{font-family:var(--display);text-transform:uppercase;line-height:.92;font-weight:700}
+
+.estudio-destaque{
+  display:grid;align-items:center;gap:clamp(1.5rem,4vw,3rem);
+  padding:clamp(1.25rem,4vw,3rem);
+  border:1px solid var(--line);border-top:2px solid var(--amber);border-radius:5px;
+  background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--amber) 8%,transparent),transparent 65%),var(--ink-2);
+}
+@media(min-width:850px){
+  .estudio-destaque{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+}
+
+.estudio-cena.scn{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(.5rem,1.8vw,1.5rem);margin:0;padding:clamp(.65rem,2vw,1.4rem);
+  background-color:var(--ink);
+}
+.estudio-etapa{
+  position:relative;min-width:0;
+  display:grid;gap:.65rem;
+  font:500 clamp(.62rem,1.5vw,.76rem) var(--mono);
+  color:var(--muted);
+}
+.estudio-etapa:last-child{color:var(--cyan)}
+.estudio-etapa>div{
+  display:flex;flex-direction:column;justify-content:center;gap:.35rem;
+  height:clamp(3.8rem,11vw,6.75rem);padding:clamp(.4rem,1.7vw,1rem);
+  border:1px solid var(--line);border-radius:4px;background:var(--ink-2);
+}
+.estudio-etapa i{display:block;border-radius:2px}
+.estudio-pauta i,.estudio-fontes i{height:3px;background:var(--line)}
+.estudio-pauta i:first-child{width:70%;background:var(--amber)}
+.estudio-pauta i:last-child{width:58%}
+.estudio-fontes i{height:15%;background:linear-gradient(90deg,var(--cyan) 8%,var(--line) 8%)}
+
+.estudio-etapa .estudio-carrossel{position:relative;align-items:center;overflow:hidden}
+.estudio-carrossel i{
+  position:absolute;width:37%;height:60%;border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--ink-2),var(--ink));
+}
+.estudio-carrossel i:first-child{transform:translateX(-36%) rotate(-10deg)}
+.estudio-carrossel i:nth-child(2){transform:translateX(36%) rotate(10deg)}
+.estudio-carrossel i:last-child{
+  border-color:var(--cyan);
+  background:
+    linear-gradient(var(--paper),var(--paper)) 45% 80%/55% 2px no-repeat,
+    linear-gradient(160deg,var(--amber),var(--ink-2) 72%);
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #estudio-de-posts.in .estudio-etapa{animation:estudio-entrada 1s cubic-bezier(.2,.7,.3,1) both}
+  #estudio-de-posts.in .estudio-etapa:nth-child(2){animation-delay:.24s}
+  #estudio-de-posts.in .estudio-etapa:nth-child(3){animation-delay:.48s}
+}
+@keyframes estudio-entrada{
+  from{opacity:.3;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}

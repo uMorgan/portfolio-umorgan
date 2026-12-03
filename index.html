@@ -21,7 +21,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=20261116e">
-<link rel="stylesheet" href="scenes.css?v=20261116e">
+<link rel="stylesheet" href="scenes.css?v=20261203-estudio">
 </head>
 <body class="antialiased">
 
@@ -156,6 +156,9 @@
             <i class="pulse block h-[7px] w-[7px] rounded-full bg-[var(--cyan)]"></i>
             Aberto a novas oportunidades
           </p>
+          <p class="mt-5">
+            <a href="#estudio-de-posts" class="inline-flex min-h-11 items-center gap-2 text-[var(--amber)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--amber)]">Conheça o Estúdio de Posts <span aria-hidden="true">↓</span></a>
+          </p>
         </div>
 
         <div class="stage order-first lg:order-none" aria-hidden="true">
@@ -251,9 +254,44 @@
   <section id="projetos" class="border-t border-[var(--line)] py-28 sm:py-40">
     <div class="mx-auto max-w-[1180px] px-5 sm:px-10">
       <p class="mono flex items-center gap-3 text-[.7rem] uppercase tracking-[.18em] text-[var(--muted)]">
-        <span class="mk"></span> Projetos · dois sistemas ligados
+        <span class="mk"></span> Projetos
       </p>
-      <h2 class="mt-5 max-w-[18ch] text-[clamp(1.9rem,5vw,3.2rem)]">O segundo é o primeiro,<br>reconstruído.</h2>
+      <h2 class="mt-5 text-[clamp(1.9rem,5vw,3.2rem)]">Projetos em destaque.</h2>
+
+      <article id="estudio-de-posts" aria-labelledby="estudio-de-posts-titulo" class="rise mt-10">
+        <div class="estudio-destaque">
+          <div>
+            <p class="mono text-[.72rem] uppercase tracking-[.14em] text-[var(--amber)]">Produto autoral · Em produção</p>
+            <h3 id="estudio-de-posts-titulo" class="mt-3 text-[clamp(2rem,5vw,3.6rem)] text-[var(--paper)]">Estúdio de Posts</h3>
+            <p class="mt-4 max-w-[46ch] text-[var(--muted)]">
+              Criei um estúdio web que pesquisa fontes e transforma uma pauta em capa, slides e legenda.
+              Tudo pode ser revisado no editor antes de exportar para Instagram ou LinkedIn.
+            </p>
+            <p class="mono mt-5 text-[.72rem] text-[var(--muted)]">Python · JavaScript · IA generativa</p>
+            <a href="https://estudio.umorgan.com.br/" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm bg-[var(--amber)] px-4 py-2 font-medium text-[var(--ink)] no-underline transition hover:bg-[var(--paper)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--amber)]">
+              Abrir o Estúdio de Posts <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="scn estudio-cena" aria-hidden="true">
+            <div class="estudio-etapa">
+              <span>Pauta</span>
+              <div class="estudio-pauta"><i></i><i></i><i></i></div>
+            </div>
+            <div class="estudio-etapa">
+              <span>Pesquisa</span>
+              <div class="estudio-fontes"><i></i><i></i><i></i></div>
+            </div>
+            <div class="estudio-etapa">
+              <span>Carrossel</span>
+              <div class="estudio-carrossel"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <p class="mono mt-24 text-[.7rem] uppercase tracking-[.18em] text-[var(--muted)]">Dois sistemas ligados</p>
+      <h3 class="mt-5 max-w-[18ch] text-[clamp(1.9rem,5vw,3.2rem)]">O segundo é o primeiro,<br>reconstruído.</h3>
 
       <div class="relative mt-14" id="track">
         <div class="spine-rail"></div><div class="spine" id="spine"></div>
@@ -261,7 +299,7 @@
         <article class="proj rise relative pb-16 pl-9 sm:pl-16" style="--c:var(--amber)">
           <span class="node absolute left-0 top-0"></span>
           <p class="mono text-[.72rem] tracking-[.2em] text-[var(--c)]">01 &nbsp;/&nbsp; A base</p>
-          <h3 class="mt-3 max-w-[16ch] text-[clamp(1.7rem,4vw,2.6rem)]">Pipeline de ingestão de CRM</h3>
+          <h4 class="mt-3 max-w-[16ch] text-[clamp(1.7rem,4vw,2.6rem)]">Pipeline de ingestão de CRM</h4>
           <p class="mono mt-3 text-[.74rem] text-[var(--muted)]">set/2025 · PHP, Python e Node</p>
           <div class="mt-6 grid max-w-[58ch] gap-4">
             <p class="text-[var(--muted)]">
@@ -341,7 +379,7 @@
         <article class="proj rise relative pl-9 sm:pl-16" style="--c:color-mix(in srgb,var(--amber) 45%,var(--cyan))">
           <span class="node absolute left-0 top-0"></span>
           <p class="mono text-[.72rem] tracking-[.2em] text-[var(--c)]">02 &nbsp;/&nbsp; A reconstrução</p>
-          <h3 class="mt-3 max-w-[16ch] text-[clamp(1.7rem,4vw,2.6rem)]">Plataforma de BI</h3>
+          <h4 class="mt-3 max-w-[16ch] text-[clamp(1.7rem,4vw,2.6rem)]">Plataforma de BI</h4>
           <p class="mono mt-3 text-[.74rem] text-[var(--muted)]">mai&ndash;nov/2026 · três serviços · em produção</p>
           <div class="mt-6 grid max-w-[58ch] gap-4">
             <p class="text-[var(--muted)]">
@@ -541,19 +579,6 @@
         <span class="mk"></span> Mais sistemas em produção
       </p>
       <h2 class="mt-5 max-w-[20ch] text-[clamp(1.9rem,5vw,3.2rem)]">Outros que fiz do zero.</h2>
-
-      <article id="estudio-de-posts" aria-labelledby="estudio-de-posts-titulo" class="rise mt-10 rounded-sm border border-[var(--line)] border-l-2 border-l-[var(--amber)] bg-gradient-to-b from-[color-mix(in_srgb,var(--amber)_5%,transparent)] to-transparent p-6 sm:p-10">
-        <p class="mono text-[.72rem] uppercase tracking-[.14em] text-[var(--amber)]">Projeto autoral · IA generativa</p>
-        <h3 id="estudio-de-posts-titulo" class="mt-2 text-[clamp(1.65rem,4vw,2.6rem)] text-[var(--paper)]">Estúdio de Posts</h3>
-        <p class="mt-4 max-w-[65ch] text-[var(--muted)]">
-          Criei um estúdio web que transforma uma pauta em rascunho com capa, slides e legenda.
-          O usuário pode pesquisar fontes, revisar o conteúdo no editor e baixar as artes para publicar no Instagram ou no LinkedIn.
-        </p>
-        <p class="mono mt-5 text-[.72rem] text-[var(--muted)]">Python · JavaScript · Editor no navegador</p>
-        <a href="https://estudio.umorgan.com.br/" class="mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm border border-[var(--amber)] px-4 py-2 font-medium text-[var(--amber)] no-underline transition hover:bg-[var(--amber)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--amber)]">
-          Abrir o Estúdio de Posts <span aria-hidden="true">↗</span>
-        </a>
-      </article>
 
       <div class="mt-12 grid gap-5 md:grid-cols-3">
 
