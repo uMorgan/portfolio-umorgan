@@ -1,0 +1,63 @@
+name: Publicar portfólio no domínio oficial
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - main.js
+      - styles.css
+      - scenes.css
+      - 'assets/**'
+      - 'cloudflare/**'
+      - wrangler.jsonc
+      - .github/workflows/deploy-cloudflare.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Preparar o site público
+        run: |
+          mkdir _site
+          cp index.html main.js styles.css scenes.css _site/
+          cp -r assets _site/
+          sed -i 's|https://umorgan.github.io/portfolio-umorgan/assets/avatar.jpg|https://umorgan.com.br/assets/avatar.jpg|g' _site/index.html
+
+      - name: Validar o pacote da Cloudflare
+        run: npx --yes wrangler@4.171.0 deploy --dry-run --outdir "$RUNNER_TEMP/portfolio-worker"
+
+      - name: Publicar em umorgan.com.br
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/portfolio-wrangler.ndjson
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" ]]; then
+            echo '::error::Configure o secret CLOUDFLARE_API_TOKEN em Settings → Secrets and variables → Actions.'
+            exit 1
+          fi
+
+          npx --yes wrangler@4.171.0 versions upload --message "Portfólio ${GITHUB_SHA:0:12}"
+          version_id=$(jq -er 'select(.type == "version-upload") | .version_id | strings | select(length > 0)' "$WRANGLER_OUTPUT_FILE_PATH")
+          npx --yes wrangler@4.171.0 versions deploy "${version_id}@100%" --yes
+          echo 'Portfólio publicado em https://umorgan.com.br/' >> "$GITHUB_STEP_SUMMARY"
