@@ -200,3 +200,13 @@ h3 { font-size: 1.28rem; line-height: 1.2; }
   .extras-prices div { grid-template-columns: 1fr; gap: .15rem; }
   .demo-gallery { grid-template-columns: 1fr; }
 }
+.billing { margin-top: 1.3rem; padding: clamp(1rem, 3vw, 2rem); background: #181a22; border: 1px solid var(--line); border-radius: .6rem; }
+.billing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin-block: 1.2rem; }
+.billing-grid > div { min-width: 0; border-top: 1px solid var(--line); padding-top: .85rem; }
+.billing-grid dt { font-weight: 600; }
+.billing-grid dd { margin: .35rem 0 0; }
+.billing-grid strong { color: var(--accent); }
+.billing-grid p { margin-block: .5rem; color: var(--muted); }
+.billing-example { color: var(--muted); border-top: 1px solid var(--line); padding-top: .9rem; }
+.billing-example strong { color: var(--paper); }
+@media (max-width: 690px) { .billing-grid { grid-template-columns: 1fr; } }
