@@ -79,6 +79,7 @@ function renderTimes() {
   timeList.replaceChildren();
   for (const time of slots) {
     const option = document.createElement('label');
+    option.className = 'booking-time';
     const radio = document.createElement('input');
     const caption = document.createElement('span');
     radio.type = 'radio';

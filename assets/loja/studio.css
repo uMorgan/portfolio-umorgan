@@ -210,3 +210,16 @@ h3 { font-size: 1.28rem; line-height: 1.2; }
 .billing-example { color: var(--muted); border-top: 1px solid var(--line); padding-top: .9rem; }
 .billing-example strong { color: var(--paper); }
 @media (max-width: 690px) { .billing-grid { grid-template-columns: 1fr; } }
+@media (max-width: 690px) {
+  .header-inner nav a, .demo-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .header-cta, .booking-fields select, .booking-fields input { min-height: 44px; }
+  .booking-time span { display: grid; place-items: center; min-height: 44px; }
+  .booking-time input:checked + span { border-color: var(--accent); }
+}
+@media (max-width: 430px) {
+  .hero-copy .actions, .demo-hero-inner .actions { display: grid; grid-template-columns: 1fr; }
+  .contact-action { justify-items: stretch; }
+  .demo-hero h1 { font-size: clamp(2.75rem, 12.4vw, 3.8rem); }
+  .demo-hero-inner { min-height: 0; }
+  .booking-fields { grid-template-columns: 1fr; }
+}
