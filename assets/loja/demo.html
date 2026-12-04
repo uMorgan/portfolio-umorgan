@@ -6,46 +6,111 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#201814">
   <title>Barbearia Linha Fina — Demonstração | uMorgan Studio</title>
-  <meta name="description" content="Modelo fictício de site para barbearia criado pelo uMorgan Studio.">
+  <meta name="description" content="Veja uma demonstração de site para barbearia com serviços, galeria e agendamento simulado.">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/loja/studio.css">
+  <link rel="stylesheet" href="/assets/loja/studio.css?v=20261204-planos">
+  <script src="/assets/loja/demo.js" defer></script>
 </head>
 <body class="demo">
   <a class="skip" href="#demo-conteudo">Pular para o conteúdo</a>
   <div class="demo-notice">
-    <span>Demonstração do uMorgan Studio · negócio fictício</span>
+    <span>Demonstração do uMorgan Studio · barbearia fictícia</span>
     <a href="/">Voltar para a loja</a>
   </div>
   <header class="demo-header wrap">
     <a class="demo-brand" href="/demo/barbearia/">Linha Fina <small>Barbearia</small></a>
-    <nav aria-label="Navegação da demonstração"><a href="#menu">Serviços</a><a href="#horarios">Horários</a></nav>
+    <nav aria-label="Navegação da demonstração"><a href="#menu">Serviços</a><a href="#galeria">Galeria</a><a href="#localizacao">Localização</a></nav>
+    <a class="button demo-button demo-header-button" href="#agenda">Agendar</a>
   </header>
   <main id="demo-conteudo">
     <section class="demo-hero">
       <div class="wrap demo-hero-inner">
         <div>
-          <p class="demo-kicker">Barbearia Linha Fina</p>
-          <h1>Corte. Barba.<br> Estilo.</h1>
+          <p class="demo-kicker">João Pessoa · Tambaú</p>
+          <h1>Corte. Barba.<br>Estilo.</h1>
           <p>Cortes clássicos e modernos, barba bem alinhada e tempo para cuidar dos detalhes.</p>
-          <a class="button demo-button" href="#menu">Ver serviços</a>
+          <div class="actions">
+            <a class="button demo-button" href="#agenda">Simular agendamento</a>
+            <a class="button demo-outline" href="#menu">Ver serviços e preços</a>
+          </div>
         </div>
       </div>
     </section>
     <section class="wrap demo-section" id="menu">
-      <h2>Serviços</h2>
+      <h2>Serviços e preços</h2>
       <dl class="demo-menu">
-        <div><dt>Corte</dt><dd>R$ 45</dd><dd>Corte personalizado e finalização.</dd></div>
-        <div><dt>Barba</dt><dd>R$ 35</dd><dd>Alinhamento, toalha quente e acabamento.</dd></div>
-        <div><dt>Corte + barba</dt><dd>R$ 70</dd><dd>Os dois serviços em um atendimento.</dd></div>
+        <div><dt>Corte</dt><dd>R$ 45</dd><dd>40 min · Corte personalizado e finalização.</dd></div>
+        <div><dt>Barba</dt><dd>R$ 35</dd><dd>30 min · Toalha quente e acabamento.</dd></div>
+        <div><dt>Corte + barba</dt><dd>R$ 70</dd><dd>60 min · Os dois serviços em um atendimento.</dd></div>
       </dl>
     </section>
-    <section class="wrap demo-section demo-contact" id="horarios">
-      <div><h2>Horários</h2><p>Terça a sexta, das 9h às 19h<br>Sábado, das 9h às 17h</p></div>
-      <div><h2>Um site assim para o seu negócio</h2><a class="button demo-button" href="/#orcamento">Pedir orçamento ao uMorgan Studio</a></div>
+    <section class="wrap demo-section demo-gallery-section" id="galeria">
+      <h2>Conheça o espaço</h2>
+      <div class="demo-gallery">
+        <figure><img src="/assets/loja/barbearia.webp" alt="Cadeiras de barbeiro diante de espelhos e bancadas" loading="lazy" width="960" height="682"><figcaption>O ambiente</figcaption></figure>
+        <figure><img src="/assets/loja/corte.webp" alt="Barbeiro ajustando o corte de um cliente com tesoura" loading="lazy" width="400" height="600"><figcaption>Corte na tesoura</figcaption></figure>
+        <figure><img src="/assets/loja/acabamento.webp" alt="Barbeiro trabalhando nos detalhes do corte de um cliente" loading="lazy" width="400" height="600"><figcaption>Acabamento</figcaption></figure>
+      </div>
+    </section>
+    <section class="demo-booking" id="agenda">
+      <div class="wrap demo-section demo-booking-grid">
+        <div>
+          <p class="demo-kicker">Agendamento online</p>
+          <h2>Escolha seu horário</h2>
+          <p>Selecione um serviço, um profissional e um dia para ver os horários do exemplo.</p>
+          <p class="demo-small">Este fluxo é simulado. Nenhuma reserva é feita e nenhum dado pessoal é solicitado.</p>
+        </div>
+        <form class="booking-form" id="booking-form" hidden>
+          <div class="booking-fields">
+            <label for="booking-service">Serviço
+              <select id="booking-service" name="service">
+                <option value="cut">Corte · R$ 45</option>
+                <option value="beard">Barba · R$ 35</option>
+                <option value="combo">Corte + barba · R$ 70</option>
+              </select>
+            </label>
+            <label for="booking-professional">Profissional
+              <select id="booking-professional" name="professional">
+                <option value="leo">Léo</option>
+                <option value="rafa">Rafa</option>
+              </select>
+            </label>
+            <label for="booking-date">Data
+              <input id="booking-date" name="date" type="date" required>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Horários disponíveis</legend>
+            <p id="booking-avail" class="demo-small" role="status"></p>
+            <div id="booking-times" class="booking-times"></div>
+          </fieldset>
+          <button class="button demo-button" id="booking-submit" type="submit" disabled>Confirmar simulação</button>
+          <div class="booking-confirmation" id="booking-confirmation" hidden tabindex="-1" role="status"></div>
+        </form>
+        <noscript><p>Ative o JavaScript para testar a seleção de horários.</p></noscript>
+      </div>
+    </section>
+    <section class="wrap demo-section demo-location" id="localizacao">
+      <div>
+        <h2>Localização</h2>
+        <p>Tambaú, João Pessoa – PB</p>
+        <p class="demo-small">O mapa mostra o bairro usado como referência nesta demonstração.</p>
+        <a class="button demo-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Tamba%C3%BA%2C%20Jo%C3%A3o%20Pessoa%2C%20PB">Ver região no mapa</a>
+      </div>
+      <div>
+        <h2>Horários</h2>
+        <p>Terça a sexta, das 9h às 19h<br>Sábado, das 9h às 17h</p>
+        <a class="button demo-outline" href="#agenda">Consultar agenda de exemplo</a>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <p>Quer uma página assim para seu negócio? Fale com quem criou esta demo.</p>
+        <a class="button demo-button" href="https://wa.me/5583991234432?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vi%20a%20demo%20da%20barbearia%20e%20quero%20um%20or%C3%A7amento%20para%20meu%20neg%C3%B3cio.">WhatsApp do uMorgan Studio</a>
+      </div>
     </section>
   </main>
   <footer class="wrap demo-footer">
-    <p>Serviços, horários e preços ilustrativos. Foto de <a href="https://unsplash.com/photos/a-hair-salon-with-a-brick-wall-and-chairs-XzCQnMgHm2g">František Čaník, Unsplash</a>.</p>
+    <p>Fotos ilustrativas de <a href="https://unsplash.com/photos/XzCQnMgHm2g">František Čaník</a>, <a href="https://unsplash.com/photos/tWzR3llIMsY">Charles Shaffer</a> e <a href="https://unsplash.com/@andrereispt">André Reis</a> no Unsplash.</p>
   </footer>
 </body>
 </html>
