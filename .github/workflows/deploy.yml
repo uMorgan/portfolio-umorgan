@@ -1,18 +1,21 @@
-name: Deploy Portfolio to GitHub Pages
+name: Redirecionar GitHub Pages para umorgan.com.br
 
+# O portfólio mora em https://umorgan.com.br/portifolio/.
+# O endereço antigo (umorgan.github.io/portfolio-umorgan) só redireciona para lá.
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main]
+    paths:
+      - github-pages/**
+      - 'assets/**'
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
 
-# Permissões necessárias para publicar no GitHub Pages nativo
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Garante apenas um deploy simultâneo ativo
 concurrency:
   group: 'pages'
   cancel-in-progress: true
@@ -24,7 +27,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do Código
+      - name: Obter o código
         uses: actions/checkout@v4
 
       - name: Configurar GitHub Pages
@@ -32,13 +35,14 @@ jobs:
         with:
           enablement: true
 
-      - name: Preparar artefato público
+      - name: Preparar páginas de redirecionamento
         run: |
           mkdir _site
-          cp index.html main.js styles.css scenes.css _site/
+          cp github-pages/index.html _site/index.html
+          cp github-pages/index.html _site/404.html
           cp -r assets _site/
 
-      - name: Fazer Upload do Artefato
+      - name: Enviar artefato
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
