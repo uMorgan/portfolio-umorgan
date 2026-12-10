@@ -37,24 +37,30 @@
   stroke-dashoffset:calc(var(--len,100) * (1 - var(--dp,0)));
 }
 
-/* ── cena ao lado do texto ────────────────────────────────────────────
-   Nada de trava de rolagem: a cena é um quadro ao lado do texto e TOCA
-   SOZINHA quando aparece na tela (main.js anima --q de 0 a 1). A régua
-   embaixo mostra os quatro atos; cada um é um botão que leva a cena até
-   ali, e "Ver de novo" reinicia. Assim a página nunca tem trecho vazio. */
-.cena{margin:2.25rem 0 0;min-width:0}
+/* ── caso de projeto ──────────────────────────────────────────────────
+   Cada projeto é um bloco em duas faixas:
+     1. cabeçalho (número, título, data) à esquerda e o texto à direita;
+     2. a cena na largura toda, grande o bastante para ler, com a régua
+        dos atos embaixo.
+   A cena toca sozinha quando aparece (main.js anima --q de 0 a 1); cada ato
+   é um botão e "Ver de novo" recomeça. Sem trava de rolagem. */
+.cena{margin:2.5rem 0 0;min-width:0}
 .cena .scn,.cena .gym{margin-top:0;width:100%;max-width:none}
+.proj-texto > div:first-child{margin-top:1.5rem}
 
 @media(min-width:1024px){
-  .proj:has(> .cena),.rise:has(> .cena),.palco{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
-    column-gap:clamp(2.5rem,5vw,4.5rem);align-items:start;
+  .proj-copy:has(> .proj-cab){
+    display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+    column-gap:clamp(2.5rem,6vw,5.5rem);align-items:start;
   }
-  .proj-copy{grid-column:1;grid-row:1}
-  /* acompanha a leitura só enquanto o texto ao lado durar: sem curso extra */
-  :is(.proj,.rise,.palco) > .cena{grid-column:2;grid-row:1;margin-top:.35rem;position:sticky;top:calc(var(--nav,52px) + 2rem)}
+  .proj-texto > div:first-child{margin-top:0}
+  .proj-cab h4{max-width:15ch}
+  .cena{margin-top:3rem}
 }
 
+/* respiro entre os casos: cada um termina antes do próximo começar */
+#track .proj{padding-bottom:clamp(4.5rem,9vw,8rem)}
+#track .proj + div{margin-bottom:clamp(4.5rem,9vw,8rem)}
 /* régua dos atos */
 .atos{display:flex;align-items:stretch;gap:.4rem;margin-top:.9rem}
 .ato{
@@ -86,6 +92,7 @@
 @media(max-width:640px){
   .atos{gap:.3rem}
   .ato{font-size:.62rem;letter-spacing:.02em}
+  .ato span{white-space:normal;overflow:visible}
   .rever{width:2rem;padding:0;justify-content:center}
   .rever span{display:none}
 }
