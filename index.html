@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="/assets/marca/marca.css?v=20261210">
 <noscript><style>.abertura{display:none}</style></noscript>
 <script src="/assets/marca/abertura.js?v=20261211"></script>
-<link rel="stylesheet" href="styles.css?v=20261211-rolagem">
+<link rel="stylesheet" href="styles.css?v=20261212">
 <link rel="stylesheet" href="scenes.css?v=20261211-caso">
 </head>
 <body class="antialiased">
@@ -66,6 +66,7 @@
       <a href="#sobre" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">Sobre</a>
       <a href="#trajetoria" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">Trajetória</a>
       <a href="#projetos" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">Projetos</a>
+      <a href="#sites" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">Sites</a>
       <a href="#tcc" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">TCC</a>
       <a href="#stack-tech" class="text-[var(--muted)] no-underline transition hover:text-[var(--paper)]">Stack</a>
       <a href="#contato" class="text-[var(--amber)] no-underline font-medium transition hover:text-[var(--paper)]">Contato</a>
@@ -101,18 +102,23 @@
         <span>PROJETOS</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="#tcc" class="mobile-link" style="--i: 4">
+      <a href="#sites" class="mobile-link" style="--i: 4">
         <span class="mono text-[.72rem] text-[var(--amber)] mr-3">04.</span>
+        <span>SITES</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="#tcc" class="mobile-link" style="--i: 5">
+        <span class="mono text-[.72rem] text-[var(--amber)] mr-3">05.</span>
         <span>BENCHMARK TCC</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="#stack-tech" class="mobile-link" style="--i: 5">
-        <span class="mono text-[.72rem] text-[var(--amber)] mr-3">05.</span>
+      <a href="#stack-tech" class="mobile-link" style="--i: 6">
+        <span class="mono text-[.72rem] text-[var(--amber)] mr-3">06.</span>
         <span>STACK TECNOLÓGICA</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="#contato" class="mobile-link highlight" style="--i: 6">
-        <span class="mono text-[.72rem] text-[var(--amber)] mr-3">06.</span>
+      <a href="#contato" class="mobile-link highlight" style="--i: 7">
+        <span class="mono text-[.72rem] text-[var(--amber)] mr-3">07.</span>
         <span>CONTATO</span>
         <span class="arrow">↗</span>
       </a>
@@ -647,6 +653,49 @@
     </div>
   </section>
 
+  <!-- SITES -->
+  <section id="sites" class="border-t border-[var(--line)] py-28 sm:py-40">
+    <div class="mx-auto max-w-[1180px] px-5 sm:px-10">
+      <p class="mono flex items-center gap-3 text-[.7rem] uppercase tracking-[.18em] text-[var(--muted)]">
+        <span class="mk"></span> Fora do expediente
+      </p>
+      <div class="sites-topo">
+        <h2 class="mt-5 max-w-[20ch] text-[clamp(1.9rem,5vw,3.2rem)]">Também faço sites para pequenos negócios.</h2>
+        <p class="text-[var(--muted)]">
+          Página rápida, com orçamento pelo WhatsApp e o dono aprovando cada tela antes de ir ao ar.
+          Os dois abaixo estão no ar agora.
+        </p>
+      </div>
+
+      <div class="sites-grade">
+        <a class="site rise" href="https://jm.umorgan.com.br/" target="_blank" rel="noopener">
+          <span class="site-janela">
+            <span class="site-barra" aria-hidden="true"><i></i><i></i><i></i><b>jm.umorgan.com.br</b></span>
+            <img src="assets/sites/jm.webp" alt="Página inicial do site da JM Locações" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+          <span class="site-info">
+            <strong>JM Locações</strong>
+            <span>Terraplanagem e aluguel de máquinas em Solânea, PB. Cliente real: obras, serviços e orçamento pelo WhatsApp.</span>
+            <em>Abrir o site ↗</em>
+          </span>
+        </a>
+        <a class="site rise" data-d="1" href="/demo/barbearia/" target="_blank" rel="noopener">
+          <span class="site-janela">
+            <span class="site-barra" aria-hidden="true"><i></i><i></i><i></i><b>umorgan.com.br/demo/barbearia</b></span>
+            <img src="assets/sites/linha-fina.webp" alt="Página inicial da demonstração Barbearia Linha Fina" width="960" height="600" loading="lazy" decoding="async">
+          </span>
+          <span class="site-info">
+            <strong>Barbearia Linha Fina</strong>
+            <span>Demonstração completa (a barbearia é fictícia): serviços com preço, equipe e agendamento.</span>
+            <em>Ver a demonstração ↗</em>
+          </span>
+        </a>
+      </div>
+
+      <a href="/" class="sites-cta">Ver planos e simular um orçamento</a>
+    </div>
+  </section>
+
   <!-- TCC -->
   <section id="tcc" class="border-t border-[var(--line)] py-28 sm:py-40">
     <div class="mx-auto max-w-[1180px] px-5 sm:px-10">
@@ -1148,6 +1197,10 @@
           <span class="mono font-medium">LinkedIn</span>
           <span class="arrow transition-transform duration-300 cubic-bezier(0.16,1,0.3,1) group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
         </a>
+        <a href="https://www.instagram.com/umorganz.dev/" target="_blank" rel="noopener" class="aww-link group flex items-center justify-between py-4 text-xl no-underline text-[var(--paper)] transition-all duration-300 hover:pl-2 hover:text-[var(--amber)]">
+          <span class="mono font-medium">Instagram</span>
+          <span class="arrow transition-transform duration-300 cubic-bezier(0.16,1,0.3,1) group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+        </a>
       </div>
 
     </div>
@@ -1164,6 +1217,6 @@
   ✓ E-mail copiado para a área de transferência!
 </div>
 
-<script src="main.js?v=20261211-cenas"></script>
+<script src="main.js?v=20261212"></script>
 </body>
 </html>

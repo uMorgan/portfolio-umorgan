@@ -671,3 +671,32 @@ body.menu-aberto {
 
 
 
+
+/* ── sites para pequenos negócios ───────────────────────────────────── */
+.sites-topo{display:grid;gap:1.25rem;align-items:end}
+.sites-topo p{max-width:46ch}
+@media(min-width:900px){.sites-topo{grid-template-columns:1.1fr .9fr;column-gap:4rem}}
+.sites-grade{display:grid;gap:1.75rem;margin-top:3.5rem}
+@media(min-width:900px){.sites-grade{grid-template-columns:1fr 1fr;gap:2.25rem}}
+.site{display:grid;gap:1.1rem;color:inherit;text-decoration:none}
+.site-janela{display:block;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--ink-2);
+  transition:border-color .3s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.site-barra{display:flex;align-items:center;gap:.35rem;padding:.55rem .75rem;border-bottom:1px solid var(--line);
+  font:400 .66rem/1 var(--mono);color:var(--muted)}
+.site-barra i{width:.5rem;height:.5rem;border-radius:50%;background:var(--line)}
+.site-barra b{font-weight:400;margin-left:.6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-janela img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;
+  transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.site-info{display:grid;gap:.4rem}
+.site-info strong{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:.01em;color:var(--paper)}
+.site-info span{color:var(--muted);font-size:.95rem;max-width:52ch}
+.site-info em{font:500 .74rem/1 var(--mono);font-style:normal;color:var(--amber);margin-top:.35rem}
+.site:hover .site-janela,.site:focus-visible .site-janela{border-color:var(--amber);transform:translateY(-4px)}
+.site:hover img{transform:scale(1.025)}
+.site:focus-visible{outline:none}
+.site:focus-visible .site-info strong{text-decoration:underline;text-underline-offset:4px}
+.sites-cta{display:inline-flex;align-items:center;min-height:2.75rem;margin-top:3rem;padding:0 1.1rem;
+  border:1px solid var(--amber);border-radius:3px;color:var(--amber);text-decoration:none;font-weight:500;
+  transition:background .25s ease,color .25s ease}
+.sites-cta:hover,.sites-cta:focus-visible{background:var(--amber);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.site-janela,.site-janela img{transition:none}.site:hover .site-janela{transform:none}.site:hover img{transform:none}}
