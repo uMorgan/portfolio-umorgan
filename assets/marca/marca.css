@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Marca uMorganz.Dev: paleta única e abertura da logo.
+   Usado pela loja (/) e pelo portfólio (/portifolio/). Mude as cores aqui.
+
+   Papel de cada cor
+     noite      fundo principal (a noite antes do sol nascer em João Pessoa)
+     noite-2    superfícies: cartões, faixas, painéis
+     noite-3    superfície em destaque, um degrau acima da noite-2
+     linha      bordas e divisórias
+     areia      texto principal
+     nevoa      texto secundário (contraste AA sobre noite e noite-2)
+     sol        cor de destaque da marca: chamadas, links, o ">" da logo
+     sol-2      fim do degradê do sol
+     mar        destaque técnico secundário (gráficos, estados "ok", cenas)
+     zap        só para botões de WhatsApp
+   ========================================================================== */
+:root {
+  --noite: #0a1220;
+  --noite-2: #111c2e;
+  --noite-3: #18263c;
+  --linha: #1f2d45;
+  --areia: #f1ebe0;
+  --nevoa: #9aaac2;
+  --sol: #ffa53a;
+  --sol-2: #ff7a3d;
+  --sol-rgb: 255, 165, 58;
+  --mar: #3fd0c9;
+  --zap: #25d366;
+  --zap-hover: #3ee27c;
+  --on-zap: #052611;
+
+  /* nomes antigos do portfólio, apontando para a mesma paleta */
+  --ink: var(--noite);
+  --ink-2: var(--noite-2);
+  --line: var(--linha);
+  --paper: var(--areia);
+  --muted: var(--nevoa);
+  --amber: var(--sol);
+  --cyan: var(--mar);
+}
+
+/* ── logo de traço: chevron de prompt + u + M ─────────────────────────── */
+.logo { height: 1.6rem; width: auto; color: var(--areia); overflow: visible; }
+.logo .chev, .abertura .pc:first-child { stroke: var(--sol); }
+
+/* ── abertura: as peças se desenham, o fio carrega e a logo pousa na barra ── */
+.abertura {
+  position: fixed; inset: 0; z-index: 100; background: var(--noite);
+  display: grid; place-items: center; transition: opacity .45s ease;
+}
+.abertura-logo { width: min(34vw, 20rem); height: auto; color: var(--areia); overflow: visible; }
+.abertura .pc {
+  stroke-dasharray: var(--len, 60); stroke-dashoffset: var(--len, 60);
+  opacity: 0; transform: translate(var(--dx), var(--dy));
+  animation: marca-montar .9s cubic-bezier(.2, .75, .3, 1) forwards;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes marca-montar {
+  from { stroke-dashoffset: var(--len, 60); opacity: 0; transform: translate(var(--dx), var(--dy)); }
+  55% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; transform: translate(0, 0); }
+}
+.abertura-fio {
+  position: absolute; left: 50%; translate: -50%; bottom: calc(50% - 5.5rem);
+  width: min(26vw, 15rem); height: 1px; background: var(--linha); overflow: hidden;
+}
+.abertura-fio i {
+  display: block; height: 100%; width: 100%; background: var(--sol);
+  transform-origin: left; transform: scaleX(0);
+  animation: marca-carregar 1.7s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+@keyframes marca-carregar { to { transform: scaleX(1); } }
+.abertura.voa .abertura-fio { opacity: 0; transition: opacity .3s ease; }
+.abertura.voa .abertura-logo { transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.abertura.saiu { opacity: 0; pointer-events: none; }
+.abertura.curta .pc { animation-duration: .5s; animation-delay: calc(var(--i) * 50ms); --dx: 0px !important; --dy: 0px !important; }
+.abertura.curta .abertura-fio i { animation-duration: .5s; }
+/* enquanto a logo grande voa, a pequena da barra espera escondida */
+.marca-esperando .logo { opacity: 0; }
+/* visita repetida na mesma sessão: sem abertura */
+.sem-abertura .abertura { display: none; }

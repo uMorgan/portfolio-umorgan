@@ -24,61 +24,7 @@
     if (L > 0) el.style.setProperty('--len', L.toFixed(1));
   });
 
-  /* ── abertura ─────────────────────────────────────────────────────────
-     As peças se montam, a marca voa até a barra e a cortina sai. Tudo tem
-     temporizador de segurança: se qualquer etapa falhar, a cortina some
-     assim mesmo — uma abertura nunca pode prender o site. */
-  (function abertura() {
-    var intro = document.getElementById('intro');
-    var marca = document.getElementById('marca');
-    if (!intro) return;
-
-    var pecas = intro.querySelectorAll('.pc');
-    for (var i = 0; i < pecas.length; i++) {
-      var L = 60;
-      try { L = pecas[i].getTotalLength(); } catch (e) { /* mantém 60 */ }
-      pecas[i].style.setProperty('--len', L.toFixed(1));
-    }
-    if (marca) marca.classList.add('esperando');
-
-    var encerrou = false;
-    function encerra() {
-      if (encerrou) return;
-      encerrou = true;
-      if (marca) marca.classList.remove('esperando');
-      intro.classList.add('saiu');
-      setTimeout(function () { intro.remove(); }, 500);
-    }
-
-    /* FLIP: mede onde o logo da barra está e leva a marca grande até lá. */
-    function voa() {
-      var destino = marca && marca.querySelector('.logo');
-      var origem = document.getElementById('intro-logo');
-      if (!destino || !origem) { encerra(); return; }
-      var a = origem.getBoundingClientRect(), b = destino.getBoundingClientRect();
-      if (!a.width || !b.width) { encerra(); return; }
-      var escala = b.width / a.width;
-      var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
-      var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-      intro.classList.add('voa');
-      origem.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + escala + ')';
-      setTimeout(encerra, 640);
-    }
-
-    if (reduce) {
-      intro.classList.add('curta');
-      setTimeout(encerra, 900);
-      addEventListener('pointerdown', encerra, { once: true });
-      addEventListener('keydown', encerra, { once: true });
-      return;
-    }
-
-    var montagem = (pecas.length - 1) * 135 + 1050 + 500;   // escalonamento + peça + respiro
-    setTimeout(voa, montagem);
-    setTimeout(encerra, montagem + 1800);            // rede de segurança
-    addEventListener('pointerdown', encerra, { once: true });
-    addEventListener('keydown', encerra, { once: true });
-  })();
+  /* A abertura da marca fica em assets/marca/abertura.js (igual à da loja). */
 
   /* ── rolagem suave ────────────────────────────────────────────────────
      Medido no equipamento real: passo de 233px por volta da roda, 60fps, e o

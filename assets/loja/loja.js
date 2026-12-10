@@ -5,15 +5,13 @@
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ponteiroFino = window.matchMedia('(pointer: fine)').matches;
 
-  // Dispara a abertura quando a fonte estiver pronta (no máximo 700 ms de espera).
+  // A entrada da página começa quando a logo da abertura pousa na barra
+  // (assets/marca/abertura.js). Rede de segurança: 4 s.
   var pronto = false;
   function abrir() { if (!pronto) { pronto = true; root.classList.add('is-ready'); iniciarVitrine(); } }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(abrir);
-    setTimeout(abrir, 700);
-  } else {
-    abrir();
-  }
+  if (root.classList.contains('marca-pousou')) abrir();
+  document.addEventListener('marca:pousou', abrir);
+  setTimeout(abrir, 4000);
 
   // Cabeçalho ganha fundo ao rolar.
   var header = document.querySelector('[data-header]');
@@ -201,6 +199,42 @@
       });
     }, { threshold: .6 });
     Array.prototype.forEach.call(contadores, function (el) { ioPreco.observe(el); });
+  }
+
+  // Simulador de orçamento: total do primeiro ano, divisão no Pix e mensagem pronta.
+  var calc = document.querySelector('[data-calc]');
+  if (calc) {
+    var moeda = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    var centavos = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var elTotal = document.querySelector('[data-calc-total]');
+    var elPix = document.querySelector('[data-calc-pix]');
+    var elZap = document.querySelector('[data-calc-zap]');
+    var mostrado = 337, animTotal = 0;
+    var atualizarCalc = function () {
+      var plano = calc.querySelector('input[name="plano"]:checked');
+      var criacao = Number(plano.getAttribute('data-preco'));
+      var extras = [], total = criacao;
+      Array.prototype.forEach.call(calc.querySelectorAll('input[type="checkbox"]:checked'), function (c) {
+        total += Number(c.getAttribute('data-preco'));
+        extras.push(c.name === 'dominio' ? 'domínio .com.br novo' : 'manutenção anual');
+      });
+      elPix.textContent = 'No Pix, a criação fica R$ ' + centavos.format(criacao / 2) + ' para começar e R$ ' + centavos.format(criacao / 2) + ' na entrega.';
+      var msg = 'Oi, Morgan! Montei um orçamento no seu site: ' + plano.value + (extras.length ? ' + ' + extras.join(' + ') : '') +
+        ', R$ ' + moeda.format(total) + ' no primeiro ano. Podemos conversar?';
+      elZap.href = 'https://wa.me/5583991234432?text=' + encodeURIComponent(msg);
+      // o total corre até o novo valor
+      var de = mostrado, ini = performance.now(), meu = ++animTotal;
+      if (calmo) { elTotal.textContent = moeda.format(total); mostrado = total; return; }
+      (function passo(t) {
+        if (meu !== animTotal) return;
+        var k = Math.min(1, (t - ini) / 500), v = 1 - Math.pow(1 - k, 3);
+        mostrado = Math.round(de + (total - de) * v);
+        elTotal.textContent = moeda.format(mostrado);
+        if (k < 1) requestAnimationFrame(passo);
+      })(ini);
+    };
+    calc.addEventListener('change', atualizarCalc);
+    atualizarCalc();
   }
 
   // Linha do "Como funciona" acompanha a rolagem.

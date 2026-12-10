@@ -109,6 +109,29 @@ bookingForm.addEventListener('change', (event) => {
   }
 });
 
+// Topo ganha fundo ao rolar; botão fixo "Agendar" some no topo e na própria agenda.
+const topo = document.querySelector('[data-topo]');
+const agendarFixo = document.querySelector('[data-agendar-fixo]');
+const secaoAgenda = document.querySelector('#agenda');
+let agendaVisivel = false;
+function aoRolar() {
+  topo.classList.toggle('rolou', window.scrollY > 20);
+  agendarFixo.classList.toggle('escondido', window.scrollY < 420 || agendaVisivel);
+}
+window.addEventListener('scroll', aoRolar, { passive: true });
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((e) => { agendaVisivel = e[0].isIntersecting; aoRolar(); }, { threshold: .15 }).observe(secaoAgenda);
+  const revelar = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (e.isIntersecting) { e.target.classList.add('visto'); revelar.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .12 });
+  document.querySelectorAll('.revela').forEach((el) => revelar.observe(el));
+} else {
+  document.querySelectorAll('.revela').forEach((el) => el.classList.add('visto'));
+}
+aoRolar();
+
 bookingForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const details = new FormData(bookingForm);

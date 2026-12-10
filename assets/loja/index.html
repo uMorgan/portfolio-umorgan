@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1828">
+  <meta name="theme-color" content="#0a1220">
   <title>uMorganz.Dev — Sites e catálogos em João Pessoa</title>
   <meta name="description" content="Eu sou Morgan, desenvolvedor em João Pessoa. Crio sites a partir de R$ 297, catálogos para vendas pelo WhatsApp e sistemas sob medida.">
   <link rel="canonical" href="https://umorgan.com.br/">
@@ -12,26 +12,42 @@
   <meta property="og:description" content="Sites a partir de R$ 297. Veja uma prévia antes de fechar e fale direto com o Morgan.">
   <meta property="og:url" content="https://umorgan.com.br/">
   <meta property="og:image" content="https://umorgan.com.br/assets/loja/vitrine-barbearia.webp">
-  <link rel="icon" href="/assets/loja/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
   <link rel="preload" as="image" href="/assets/loja/tela-jm.webp">
-  <link rel="stylesheet" href="/assets/loja/loja.css?v=20261210-sol">
+  <link rel="stylesheet" href="/assets/marca/marca.css?v=20261210">
+  <link rel="stylesheet" href="/assets/loja/loja.css?v=20261210-marca">
+  <noscript><style>.abertura{display:none}</style></noscript>
+  <script src="/assets/marca/abertura.js?v=20261210"></script>
   <script>document.documentElement.classList.add('js');</script>
   <script src="/assets/loja/studio.js?v=20261204-planos" defer></script>
-  <script src="/assets/loja/loja.js?v=20261210-sol" defer></script>
+  <script src="/assets/loja/loja.js?v=20261210-marca" defer></script>
 </head>
 <body>
+  <div id="abertura" class="abertura" aria-hidden="true">
+    <svg id="abertura-logo" class="abertura-logo" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="pc" style="--i:0;--dx:-26px;--dy:0px" d="M4 13 L13 22 L4 31"/>
+      <path class="pc" style="--i:1;--dx:-14px;--dy:12px" d="M23 15 V24"/>
+      <path class="pc" style="--i:2;--dx:0px;--dy:20px" d="M23 24 a9.5 9.5 0 0 0 19 0"/>
+      <path class="pc" style="--i:3;--dx:10px;--dy:16px" d="M42 24 V8"/>
+      <path class="pc" style="--i:4;--dx:16px;--dy:-14px" d="M42 8 L55.5 27"/>
+      <path class="pc" style="--i:5;--dx:22px;--dy:-14px" d="M55.5 27 L69 8"/>
+      <path class="pc" style="--i:6;--dx:30px;--dy:-6px" d="M69 8 V34"/>
+    </svg>
+    <div class="abertura-fio"><i></i></div>
+  </div>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="uMorganz.Dev, início">
-        <svg class="mark" viewBox="0 0 884 364" aria-hidden="true">
-          <path class="mark-chevron" d="M0 65h49l57 59-57 59H0l57-59z"/>
-          <path class="mark-u" d="M115 152h75v73c0 40 22 69 63 69h277c-8 40-34 70-72 70H251c-82 0-136-53-136-136z"/>
-          <path class="mark-m" d="M447 0h84l139 131L802 0h82v364h-77V91L668 229 526 91v164h-79z"/>
+      <a class="brand" id="marca" href="/" aria-label="uMorganz.Dev, início">
+        <svg class="logo" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="chev" d="M4 13 L13 22 L4 31"/>
+          <path d="M23 15 V24"/>
+          <path d="M23 24 a9.5 9.5 0 0 0 19 0"/>
+          <path d="M42 24 V8 L55.5 27 L69 8 V34"/>
         </svg>
         <span>uMorganz.Dev</span>
       </a>
@@ -198,6 +214,34 @@
             <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20um%20or%C3%A7amento%20para%20um%20servi%C3%A7o%20adicional.">Consultar adicionais</a>
           </div>
         </details>
+
+        <div class="calc" id="simulador">
+          <div class="calc-intro">
+            <h3>Monte seu orçamento</h3>
+            <p>Escolha o que você precisa e veja quanto fica o primeiro ano. Sistemas sob medida são orçados à parte.</p>
+          </div>
+          <form class="calc-form" data-calc>
+            <fieldset>
+              <legend>O que você precisa?</legend>
+              <div class="calc-opcoes">
+                <label class="calc-opcao"><input type="radio" name="plano" value="Site Essencial" data-preco="297" checked><span><b>Site Essencial</b><i>R$ 297</i></span></label>
+                <label class="calc-opcao"><input type="radio" name="plano" value="Catálogo Digital" data-preco="597"><span><b>Catálogo Digital</b><i>R$ 597</i></span></label>
+                <label class="calc-opcao"><input type="radio" name="plano" value="Site Profissional" data-preco="697"><span><b>Site Profissional</b><i>R$ 697</i></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Extras por ano</legend>
+              <label class="calc-check"><input type="checkbox" name="dominio" data-preco="40" checked><span>Domínio .com.br novo <i>R$ 40, pago direto ao Registro.br</i></span></label>
+              <label class="calc-check"><input type="checkbox" name="manutencao" data-preco="149"><span>Manutenção anual <i>R$ 149</i></span></label>
+            </fieldset>
+          </form>
+          <div class="calc-total" aria-live="polite">
+            <p class="calc-rotulo">Primeiro ano</p>
+            <p class="calc-valor">R$ <span data-calc-total>337</span></p>
+            <p class="calc-pix" data-calc-pix>No Pix, a criação fica R$ 148,50 para começar e R$ 148,50 na entrega.</p>
+            <a class="button zap" data-magnet data-calc-zap href="https://wa.me/5583991234432">Mandar este orçamento no WhatsApp</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -217,7 +261,7 @@
             </div>
           </a>
           <a class="work" href="/demo/barbearia/">
-            <div class="work-screen"><img src="/assets/loja/tela-barbearia.webp" width="600" height="3474" alt="" loading="lazy"></div>
+            <div class="work-screen"><img src="/assets/loja/tela-barbearia.webp" width="600" height="3751" alt="" loading="lazy"></div>
             <div class="work-text">
               <h3>Barbearia Linha Fina</h3>
               <p>Demonstração com serviços, galeria e um agendamento que você pode testar.</p>
@@ -240,6 +284,42 @@
       </div>
     </section>
 
+    <section class="faq" id="duvidas" aria-labelledby="titulo-duvidas">
+      <div class="wrap faq-grid">
+        <h2 id="titulo-duvidas" class="reveal-title">Perguntas frequentes</h2>
+        <div class="faq-lista">
+          <details>
+            <summary>Preciso pagar mensalidade?</summary>
+            <p>Não. A criação é paga uma vez. A hospedagem fica gratuita enquanto o site couber no plano da Cloudflare, o domínio custa R$ 40 por ano direto no Registro.br e a manutenção de R$ 149 por ano é opcional.</p>
+          </details>
+          <details>
+            <summary>Já tenho Instagram. Por que ter um site?</summary>
+            <p>O Instagram mostra o dia a dia. O site é o endereço fixo com preços, catálogo, horários e localização, que aparece no Google e leva a pessoa direto para o seu WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <p>Não. Você me manda logo, fotos e informações pelo WhatsApp e eu cuido do domínio, da publicação e do cadeado de segurança. O domínio fica registrado no seu nome.</p>
+          </details>
+          <details>
+            <summary>Posso mudar produtos e preços depois?</summary>
+            <p>Pode. Você me manda o que mudou pelo WhatsApp e eu atualizo. Com a manutenção anual, dois ajustes simples por ano já estão inclusos.</p>
+          </details>
+          <details>
+            <summary>O site aparece no Google?</summary>
+            <p>Sim. O site vai ao ar pronto para o Google, com título, descrição e localização. A posição na busca depende de tempo e da concorrência, então ninguém pode prometer o primeiro lugar.</p>
+          </details>
+          <details>
+            <summary>Em quanto tempo fica pronto?</summary>
+            <p>O prazo é combinado antes do sinal e depende do tamanho do projeto e de quando chegam as fotos e os textos. Como a prévia vem primeiro, você acompanha o site tomando forma.</p>
+          </details>
+          <details>
+            <summary>Como funciona o pagamento?</summary>
+            <p>No Pix, 50% para começar e 50% na entrega. No cartão, dá para parcelar pelo Mercado Pago, por exemplo o Site Essencial em 3x de R$ 109.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="orcamento" aria-labelledby="titulo-orcamento">
       <div class="sun sun-low" aria-hidden="true"><div class="sun-disc"></div></div>
       <div class="wrap contact-inner">
@@ -252,11 +332,12 @@
 
   <footer class="wrap site-footer">
     <a class="brand" href="/" aria-label="uMorganz.Dev, início">
-      <svg class="mark" viewBox="0 0 884 364" aria-hidden="true">
-        <path d="M0 65h49l57 59-57 59H0l57-59z"/>
-        <path d="M115 152h75v73c0 40 22 69 63 69h277c-8 40-34 70-72 70H251c-82 0-136-53-136-136z"/>
-        <path d="M447 0h84l139 131L802 0h82v364h-77V91L668 229 526 91v164h-79z"/>
-      </svg>
+      <svg class="logo" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="chev" d="M4 13 L13 22 L4 31"/>
+          <path d="M23 15 V24"/>
+          <path d="M23 24 a9.5 9.5 0 0 0 19 0"/>
+          <path d="M42 24 V8 L55.5 27 L69 8 V34"/>
+        </svg>
       <span>uMorganz.Dev</span>
     </a>
     <p>Feito em João Pessoa, onde o sol nasce primeiro.</p>

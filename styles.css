@@ -7,9 +7,7 @@
 
 /* ── tokens + coisas que o Tailwind não expressa bem ── */
 :root{
-  --ink:#080D18; --ink-2:#0E1626; --line:#1C2942;
-  --paper:#E6ECF7; --muted:#8393B0;
-  --amber:#FF9E2C; --cyan:#3FD0C9;
+  /* cores: assets/marca/marca.css */
   --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
   --body:"Chivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -52,8 +50,8 @@ body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   transform:translateZ(0);
   background:
-    radial-gradient(60rem 40rem at 82% -10%,rgba(255,158,44,.10),transparent 65%),
-    radial-gradient(52rem 38rem at 8% 46%,rgba(63,208,201,.09),transparent 62%);
+    radial-gradient(60rem 40rem at 82% -10%,rgba(var(--sol-rgb),.10),transparent 65%),
+    radial-gradient(52rem 38rem at 8% 46%,rgba(63,208,201,.08),transparent 62%);
 }
 h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;font-weight:700}
 .mono{font-family:var(--mono)}
@@ -66,55 +64,7 @@ h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;fon
   transform:rotate(-45deg) translate(-1px,-1px);
 }
 .mk::after{content:"";width:1.35rem;height:1px;background:var(--line)}
-.logo{height:1.6rem;width:auto;color:var(--paper)}
-.logo .chev{stroke:var(--amber)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
-
-/* ── abertura: a marca se monta e voa para a barra ──── */
-.intro{
-  position:fixed;inset:0;z-index:100;background:var(--ink);
-  display:grid;place-items:center;transition:opacity .45s ease;
-}
-.intro-logo{width:min(34vw,20rem);height:auto;color:var(--paper);overflow:visible}
-/* Cada peça entra do seu lado e se desenha; --i escalona em 70ms, dando a
-   leitura de montagem em vez de tudo surgir junto. */
-.intro .pc{
-  stroke-dasharray:var(--len,60);stroke-dashoffset:var(--len,60);
-  opacity:0;transform:translate(var(--dx),var(--dy));
-  animation:montar 1.05s cubic-bezier(.2,.75,.3,1) forwards;
-  animation-delay:calc(var(--i) * 135ms);
-}
-.intro .pc:first-child{stroke:var(--amber)}
-@keyframes montar{
-  from{stroke-dashoffset:var(--len,60);opacity:0;transform:translate(var(--dx),var(--dy))}
-  55% {opacity:1}
-  to  {stroke-dashoffset:0;opacity:1;transform:translate(0,0)}
-}
-/* O voo é aplicado pelo JS, que mede a posição real do logo na barra (FLIP),
-   então a marca pousa exatamente no lugar dela. */
-/* fio de carregamento sob a marca, some quando ela levanta voo */
-.intro-barra{
-  position:absolute;left:50%;translate:-50%;bottom:calc(50% - 5.5rem);
-  width:min(26vw,15rem);height:1px;background:var(--line);overflow:hidden;
-}
-.intro-barra i{
-  display:block;height:100%;width:100%;background:var(--amber);
-  transform-origin:left;transform:scaleX(0);
-  animation:carregar 2.1s cubic-bezier(.4,0,.2,1) forwards;
-}
-@keyframes carregar{to{transform:scaleX(1)}}
-.intro.voa .intro-barra{opacity:0;transition:opacity .3s ease}
-.intro.voa .intro-logo{transition:transform 1s cubic-bezier(.6,0,.2,1)}
-.intro.saiu{opacity:0;pointer-events:none}
-/* Versão curta para movimento reduzido: as peças ainda se desenham, mas sem
-   virem de longe e sem o voo até a barra. */
-.intro.curta .pc{
-  animation-duration:.6s;animation-delay:calc(var(--i) * 60ms);
-  /* !important porque --dx/--dy vêm inline no HTML e venceriam a regra: sem
-     isso as peças ainda viriam de longe justamente na versão contida. */
-  --dx:0px !important;--dy:0px !important;
-}
-.intro.curta .intro-barra i{animation-duration:.6s}
 
 /* ── cursor ──────────────────────────────────────────
    Anel com leve atraso e ponto exato. O atraso vem de transition, não de
@@ -156,7 +106,7 @@ body.sem-cursor,body.sem-cursor *{cursor:none !important}
 .links a,.topbar nav a{transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}
 .links a:hover{transform:translateY(-2px)}
 #marca{transition:opacity .25s ease}
-#marca.esperando{opacity:0}
+
 /* A abertura roda mesmo com movimento reduzido: é curta, acontece uma vez e
    não desloca conteúdo. Escondê-la por completo era o motivo de ela nunca
    aparecer em máquinas com "efeitos de animação" desligado no Windows. */

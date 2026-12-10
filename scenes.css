@@ -41,13 +41,26 @@
    1300px por cena ≈ 10 voltas de roda, com o passo já reduzido a 128px.
    O curso sozinho não resolve o ritmo: quem alonga a animação é a mola no
    main.js, que faz a cena continuar tocando depois que a rolagem para. */
-.pin{position:relative;height:calc(100vh + 1300px)}
+.pin{position:relative;height:calc(100vh + 800px)}
 .pin-inner{
   position:sticky;top:0;height:100vh;padding-top:var(--nav,52px);
   display:flex;flex-direction:column;justify-content:center;
 }
 .pin-inner .scn,.pin-inner .gym{margin-top:0}
-@media(max-width:640px){.pin{height:calc(100vh + 950px)}}
+@media(max-width:640px){.pin{height:calc(100vh + 620px)}}
+
+/* Computador: texto fixo à esquerda e a cena travada à direita, lado a lado.
+   Antes o texto vinha em cima e a cena embaixo, e a trava deixava telas vazias. */
+@media(min-width:1024px){
+  .proj:has(> .pin),.rise:has(> .pin){
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    column-gap:clamp(2rem,4.5vw,4.5rem);align-items:start;
+  }
+  .proj-copy{grid-column:1;grid-row:1;position:sticky;top:calc(var(--nav,52px) + 9vh)}
+  :is(.proj,.rise) > .pin{grid-column:2;grid-row:1;height:calc(100vh + 700px);margin-top:calc(-50vh + 12rem)}
+  .pin-inner .scn{width:100%;max-width:none}
+  .pin-inner .gym{width:100%}
+}
 
 /* ── moldura comum ──────────────────────────────────────────────────── */
 .scn{
