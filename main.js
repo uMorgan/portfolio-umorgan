@@ -89,6 +89,18 @@
   var molasCena = reduce ? [] : [].slice.call(document.querySelectorAll('[data-anim]')).map(function (el) {
     var m = novaMola(el, '--q');
     m.pin = el.closest('.pin');
+    /* Trilho dos atos: mostra que a cena anda com a rolagem e quanto falta. */
+    var inner = el.closest('.pin-inner');
+    if (inner) {
+      var trilhoAtos = document.createElement('div');
+      trilhoAtos.className = 'atos';
+      trilhoAtos.setAttribute('aria-hidden', 'true');
+      trilhoAtos.innerHTML = '<span class="atos-barras"><i></i><i></i><i></i><i></i></span><span class="atos-rotulo">ato <b>1</b> de 4</span>';
+      inner.appendChild(trilhoAtos);
+      m.atos = trilhoAtos;
+      m.atoNum = trilhoAtos.querySelector('b');
+      m.ato = 1;
+    }
     return m;
   });
 
@@ -144,6 +156,11 @@
       if (Math.abs(m.alvo - m.atual) > PARADO) assentou = false;
       else m.atual = m.alvo;
       m.el.style.setProperty(m.prop, m.atual.toFixed(4));
+      if (m.atos) {
+        m.atos.style.setProperty('--q', m.atual.toFixed(4));
+        var ato = Math.min(4, 1 + Math.floor(m.atual * 4));
+        if (ato !== m.ato) { m.ato = ato; m.atoNum.textContent = ato; }
+      }
     }
     if (!assentou) raf = requestAnimationFrame(quadro);
   }
@@ -154,7 +171,10 @@
   addEventListener('touchmove', acorda, { passive: true });
   addEventListener('resize', function () { medeEspinha(); atualizaEspinha(); acorda(); });
   mede();
-  molas.forEach(function (m) { m.atual = m.alvo; m.el.style.setProperty(m.prop, m.atual.toFixed(4)); });
+  molas.forEach(function (m) {
+    m.atual = m.alvo; m.el.style.setProperty(m.prop, m.atual.toFixed(4));
+    if (m.atos) m.atos.style.setProperty('--q', m.atual.toFixed(4));
+  });
   acorda();
 
   /* Os blocos de texto entram suavemente na ordem natural de rolagem. */
