@@ -1,12 +1,9 @@
 (function () {
   'use strict';
 
-  /* Duas camadas de suavização, cada uma resolvendo uma coisa:
-       1. o motor de rolagem transforma os saltos de 233px da roda em
-          movimento contínuo da página;
-       2. a mola do progresso amortece o que sobra antes de virar animação.
-     A referência só precisa da segunda porque conta com a rolagem suave
-     nativa do navegador; nesta máquina ela está desligada pelo Windows. */
+  /* Portfólio: rolagem nativa (sem interceptar a roda), hero com mola curta,
+     espinha da trajetória, cenas dos projetos que tocam ao aparecer,
+     revelação dos blocos, cursor, carrossel da stack, contato e menu. */
 
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fino = matchMedia('(pointer:fine)').matches;
@@ -26,109 +23,55 @@
 
   /* A abertura da marca fica em assets/marca/abertura.js (igual à da loja). */
 
-  /* Rolagem nativa. O antigo motor segurava a roda do mouse (preventDefault)
-     e reduzia cada volta a 55%: a página parecia presa. O navegador faz melhor. */
-  var rolagem = null;
+  function limita(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-  /* ── navegação suave por ancoras (funciona em todos os dispositivos) ─── */
+  /* ── âncoras: rolagem suave nativa descontando a barra fixa ─────────── */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       var href = a.getAttribute('href');
       if (!href || href === '#') return;
       var destino = document.querySelector(href);
       if (!destino) return;
-
       ev.preventDefault();
       var header = document.querySelector('header');
       var offset = (header ? header.offsetHeight : 56) - 6;
-      var targetY = href === '#topo' ? 0 : Math.max(0, scrollY + destino.getBoundingClientRect().top - offset);
-
-      if (rolagem && rolagem.ativo()) {
-        rolagem.scrollToY(targetY);
-      } else {
-        window.scrollTo({ top: targetY, behavior: 'smooth' });
-      }
+      var y = href === '#topo' ? 0 : Math.max(0, scrollY + destino.getBoundingClientRect().top - offset);
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
 
-  /* ── mola do progresso ────────────────────────────────────────────────
-     Segunda camada. O motor acima já entrega posições contínuas, mas o valor
-     que alimenta as cenas ainda ganha um amortecimento leve: é o que tira o
-     degrau residual e dá o acabamento. Mesmo princípio do useSpring do Framer
-     Motion, que a referência usa por cima da rolagem nativa.
-
-     O laço se auto-encerra quando tudo assenta e é religado pelo scroll.
-     `raf` é zerado no topo de cada quadro, então nunca fica preso. */
-
-  var molas = [];      // { el, prop, alvo, atual }
-  var raf = 0;
-
-  function novaMola(el, prop, k) {
-    var m = { el: el, prop: prop, alvo: 0, atual: 0, k: k || PERSEGUE };
-    molas.push(m);
-    return m;
-  }
-
-  /* Mola curta: a cena acompanha a rolagem com um leve amortecimento.
-     A antiga (0.045) ficava ~1,2s atrás da página e dava a sensação de travado. */
-  var PERSEGUE = fino ? 0.14 : 0.16;
-  var PARADO = 0.0005;
-
-  function limita(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-
-  /* Progresso de um trecho travado: 0 quando a trava encosta no topo,
-     1 quando ela termina e a página volta a descer. */
-  function progresso(el) {
-    var r = el.getBoundingClientRect();
-    var curso = r.height - innerHeight;
-    return limita(curso > 0 ? -r.top / curso : 0);
-  }
-
-  var molaHero = stack ? novaMola(stack, '--p') : null;
-  var molaEspinha = null; // a spine é atualizada direto no evento de scroll (sem mola, sem corrida de rAF)
-  var molasCena = reduce ? [] : [].slice.call(document.querySelectorAll('[data-anim]')).map(function (el) {
-    var m = novaMola(el, '--q');
-    m.pin = el.closest('.pin');
-    m.inner = el.closest('.pin-inner');
-    /* Trilho dos atos: mostra que a cena anda com a rolagem e quanto falta. */
-    var inner = el.closest('.pin-inner');
-    if (inner) {
-      var trilhoAtos = document.createElement('div');
-      trilhoAtos.className = 'atos';
-      trilhoAtos.setAttribute('aria-hidden', 'true');
-      trilhoAtos.innerHTML = '<span class="atos-barras"><i></i><i></i><i></i><i></i></span><span class="atos-rotulo">ato <b>1</b> de 4</span>';
-      inner.appendChild(trilhoAtos);
-      m.atos = trilhoAtos;
-      m.atoNum = trilhoAtos.querySelector('b');
-      m.ato = 1;
-    }
-    return m;
-  });
-
+  /* ── hero: a pilha abre conforme a página desce (mola curta) ─────────── */
   var secHero = document.getElementById('scene');
-  var trilho = document.getElementById('track');
+  if (stack && secHero) {
+    var pAlvo = 0, pAtual = 0, rafHero = 0;
+    var alvoHero = function () {
+      var r = secHero.getBoundingClientRect();
+      var curso = r.height - innerHeight;
+      return limita(curso > 0 ? -r.top / curso : 0);
+    };
+    var quadroHero = function () {
+      rafHero = 0;
+      pAlvo = alvoHero();
+      pAtual += (pAlvo - pAtual) * (reduce ? 1 : 0.16);
+      if (Math.abs(pAlvo - pAtual) < 0.0005) pAtual = pAlvo;
+      else rafHero = requestAnimationFrame(quadroHero);
+      stack.style.setProperty('--p', pAtual.toFixed(4));
+    };
+    var acordaHero = function () { if (!rafHero) rafHero = requestAnimationFrame(quadroHero); };
+    addEventListener('scroll', acordaHero, { passive: true });
+    addEventListener('resize', acordaHero, { passive: true });
+    pAtual = alvoHero(); quadroHero();
+  }
 
-  /* A spine lê o scroll direto (scrollY), não a posição na tela a cada frame.
-     Medir o track por getBoundingClientRect todo quadro fazia o alvo oscilar
-     (a ponta "crescia e encolhia aos trancos"); o topo/altura do track são
-     medidos uma vez e recalculados só em resize/load. */
+  /* ── espinha da trajetória: lê scrollY direto no evento de scroll ────── */
+  var trilho = document.getElementById('track');
   var espTop = 0, espH = 1;
   function medeEspinha() {
     if (!trilho) return;
     var r = trilho.getBoundingClientRect();
     espTop = r.top + window.scrollY;
     espH = r.height || 1;
-    /* offsets de scroll para a animação CSS dirigida por scroll() */
-    var a = Math.max(0, espTop - innerHeight * 0.62);
-    var b = espTop + espH - innerHeight * 0.62;
-    document.documentElement.style.setProperty('--spineA', a.toFixed(0) + 'px');
-    document.documentElement.style.setProperty('--spineB', b.toFixed(0) + 'px');
   }
-  /* A spine é desenhada direto no evento de scroll, lendo o scrollY já comitado
-     pelo navegador. Fica fora do loop de molas (rAF) de propósito: antes, o loop
-     das molas e o motor de rolagem eram dois rAF independentes e a spine lia a
-     posição num instante inconsistente, dando picos de um frame (a ponta
-     "crescia e encolhia aos trancos"). No scroll o valor é sempre coerente. */
   function atualizaEspinha() {
     if (!spine) return;
     spine.style.setProperty('--draw',
@@ -136,71 +79,83 @@
   }
   medeEspinha(); atualizaEspinha();
   addEventListener('scroll', atualizaEspinha, { passive: true });
+  addEventListener('resize', function () { medeEspinha(); atualizaEspinha(); });
   addEventListener('load', function () { medeEspinha(); atualizaEspinha(); });
-  setTimeout(function () { medeEspinha(); atualizaEspinha(); }, 600);
-  setTimeout(function () { medeEspinha(); atualizaEspinha(); }, 1800);
 
-  /* Cenas travadas: o progresso começa quando a trava entra pela parte de
-     baixo da tela (80% da altura) e termina quando o curso acaba e a cena
-     solta. Assim ela já vem montando ao aparecer, nunca vazia. A altura da
-     trava e o ponto onde ela gruda são medidos fora do quadro (resize/load). */
-  function medeCenas() {
-    molasCena.forEach(function (m) {
-      if (!m.inner) return;
-      m.topo = parseFloat(getComputedStyle(m.inner).top) || 0;
-      m.altInner = m.inner.offsetHeight;
+  /* ── cenas dos projetos ───────────────────────────────────────────────
+     Cada .cena toca sozinha (--q de 0 a 1) quando metade dela aparece na
+     tela. A régua embaixo tem um botão por ato, que leva a cena até o fim
+     daquele ato, e "Ver de novo" recomeça. Os limites dos atos batem com os
+     de scenes.css (--de/--ate de .ato). */
+  var FIM_ATO = [0.30, 0.50, 0.72, 1];
+  var DURACAO = 6400; // ms para a cena inteira
+
+  function atoDe(q) { return q <= 0.30 ? 0 : q <= 0.50 ? 1 : q <= 0.72 ? 2 : 3; }
+  function suave(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+
+  [].slice.call(document.querySelectorAll('.cena')).forEach(function (fig) {
+    var nomes = (fig.getAttribute('data-atos') || '').split('|').filter(Boolean);
+    var regua = document.createElement('div');
+    regua.className = 'atos';
+    var botoes = nomes.map(function (nome, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ato';
+      b.setAttribute('aria-label', 'Mostrar a etapa ' + (i + 1) + ': ' + nome);
+      var t = document.createElement('span');
+      t.textContent = nome;
+      b.appendChild(t);
+      regua.appendChild(b);
+      return b;
     });
-  }
-  function progressoCena(m) {
-    var r = m.pin.getBoundingClientRect();
-    var curso = r.height - m.altInner;
-    if (curso <= 0) return 0;
-    var inicio = innerHeight * 0.8;
-    var fim = m.topo - curso;
-    return limita((inicio - r.top) / (inicio - fim));
-  }
+    var rever = document.createElement('button');
+    rever.type = 'button';
+    rever.className = 'rever';
+    rever.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Ver de novo</span>';
+    rever.setAttribute('aria-label', 'Ver a animação de novo');
+    regua.appendChild(rever);
+    fig.appendChild(regua);
 
-  function mede() {
-    if (molaHero && secHero) molaHero.alvo = progresso(secHero);
-    molasCena.forEach(function (m) {
-      m.alvo = m.pin && m.inner ? progressoCena(m) : 0;
-    });
-  }
-
-  function quadro() {
-    raf = 0;
-    mede();
-    var assentou = true;
-    for (var i = 0; i < molas.length; i++) {
-      var m = molas[i];
-      m.atual += (m.alvo - m.atual) * (m.k || PERSEGUE);
-      if (Math.abs(m.alvo - m.atual) > PARADO) assentou = false;
-      else m.atual = m.alvo;
-      m.el.style.setProperty(m.prop, m.atual.toFixed(4));
-      if (m.atos) {
-        m.atos.style.setProperty('--q', m.atual.toFixed(4));
-        var ato = Math.min(4, 1 + Math.floor(m.atual * 4));
-        if (ato !== m.ato) { m.ato = ato; m.atoNum.textContent = ato; }
+    var q = 0, raf = 0, ultimoAto = -1;
+    function escreve(v) {
+      q = v;
+      fig.style.setProperty('--q', v.toFixed(4));
+      var ato = atoDe(v);
+      if (ato !== ultimoAto) {
+        ultimoAto = ato;
+        botoes.forEach(function (b, i) { b.classList.toggle('atual', i === ato); });
       }
     }
-    if (!assentou) raf = requestAnimationFrame(quadro);
-  }
+    function toca(de, ate) {
+      cancelAnimationFrame(raf);
+      if (reduce) { escreve(ate); return; }
+      var dur = Math.max(450, Math.abs(ate - de) * DURACAO), t0 = performance.now();
+      fig.classList.add('tocando');
+      (function passo(t) {
+        var k = limita((t - t0) / dur);
+        escreve(de + (ate - de) * suave(k));
+        if (k < 1) raf = requestAnimationFrame(passo);
+        else fig.classList.remove('tocando');
+      })(t0);
+    }
 
-  function acorda() { if (!raf) raf = requestAnimationFrame(quadro); }
+    botoes.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        var inicio = i === 0 ? 0 : FIM_ATO[i - 1];
+        toca(q > inicio && q < FIM_ATO[i] ? q : inicio, FIM_ATO[i]);
+      });
+    });
+    rever.addEventListener('click', function () { toca(0, 1); });
 
-  addEventListener('scroll', acorda, { passive: true });
-  addEventListener('touchmove', acorda, { passive: true });
-  addEventListener('resize', function () { medeEspinha(); atualizaEspinha(); medeCenas(); acorda(); });
-  addEventListener('load', function () { medeCenas(); acorda(); });
-  setTimeout(function () { medeCenas(); acorda(); }, 900);
-  medeCenas();
-  mede();
-  molas.forEach(function (m) {
-    m.atual = m.alvo; m.el.style.setProperty(m.prop, m.atual.toFixed(4));
-    if (m.atos) m.atos.style.setProperty('--q', m.atual.toFixed(4));
+    if (reduce || !('IntersectionObserver' in window)) { escreve(1); return; }
+    escreve(0);
+    var obs = new IntersectionObserver(function (itens) {
+      if (!itens[0].isIntersecting) return;
+      obs.disconnect();
+      setTimeout(function () { toca(0, 1); }, 180);
+    }, { threshold: 0.5 });
+    obs.observe(fig);
   });
-  acorda();
-
   /* Os blocos de texto entram suavemente na ordem natural de rolagem. */
   var aoEntrar = new IntersectionObserver(function (itens) {
     itens.forEach(function (i) {

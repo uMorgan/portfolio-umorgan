@@ -1,5 +1,5 @@
 /* ═══ Cenas por projeto ═══════════════════════════════════════════════
-   Cada bloco [data-anim] recebe --q (0→1) do main.js. Aqui esse progresso
+   Cada .cena recebe --q (0→1) do tocador no main.js. Aqui esse progresso
    é fatiado em quatro ATOS, cada um com sua própria curva ease-out, para a
    cena contar uma sequência de causa e efeito em vez de tudo deslizar junto.
    ─────────────────────────────────────────────────────────────────────── */
@@ -37,54 +37,58 @@
   stroke-dashoffset:calc(var(--len,100) * (1 - var(--dp,0)));
 }
 
-/* ── trava de rolagem ─────────────────────────────────────────────────
-   A cena gruda na tela e toca enquanto a página anda o "curso" (--curso).
-   O progresso (--q, no main.js) começa quando a cena entra pela parte de
-   baixo da tela e termina no fim do curso, então ela nunca aparece vazia. */
-:root{--curso:720px;--trava:calc(var(--nav,52px) + 6vh)}
+/* ── cena ao lado do texto ────────────────────────────────────────────
+   Nada de trava de rolagem: a cena é um quadro ao lado do texto e TOCA
+   SOZINHA quando aparece na tela (main.js anima --q de 0 a 1). A régua
+   embaixo mostra os quatro atos; cada um é um botão que leva a cena até
+   ali, e "Ver de novo" reinicia. Assim a página nunca tem trecho vazio. */
+.cena{margin:2.25rem 0 0;min-width:0}
+.cena .scn,.cena .gym{margin-top:0;width:100%;max-width:none}
 
-/* Celular e tablet: a cena trava sozinha, centralizada na tela. */
-.pin{position:relative;height:calc(100vh + var(--curso))}
-.pin-inner{
-  position:sticky;top:0;height:100vh;padding-top:var(--nav,52px);
-  display:flex;flex-direction:column;justify-content:center;
-}
-.pin-inner .scn,.pin-inner .gym{margin-top:0}
-@media(max-width:640px){:root{--curso:560px}}
-
-/* Computador: texto à esquerda e cena à direita, os dois grudados na MESMA
-   altura (--trava). A coluna da cena tem o tamanho dela mais o curso, e é
-   isso que segura os dois na tela enquanto a cena toca. */
 @media(min-width:1024px){
-  .proj:has(> .pin),.rise:has(> .pin),.palco{
-    display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
-    column-gap:clamp(2rem,4.5vw,4.5rem);align-items:start;
+  .proj:has(> .cena),.rise:has(> .cena),.palco{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+    column-gap:clamp(2.5rem,5vw,4.5rem);align-items:start;
   }
-  .proj-copy{grid-column:1;grid-row:1;position:sticky;top:var(--trava)}
-  :is(.proj,.rise,.palco) > .pin{grid-column:2;grid-row:1;height:auto;margin:0}
-  :is(.proj,.rise,.palco) > .pin::after{content:"";display:block;height:var(--curso)}
-  :is(.proj,.rise,.palco) .pin-inner{position:sticky;top:var(--trava);height:auto;padding-top:0;display:block}
-  .pin-inner .scn{width:100%;max-width:none}
-  .pin-inner .gym{width:100%}
+  .proj-copy{grid-column:1;grid-row:1}
+  /* acompanha a leitura só enquanto o texto ao lado durar: sem curso extra */
+  :is(.proj,.rise,.palco) > .cena{grid-column:2;grid-row:1;margin-top:.35rem;position:sticky;top:calc(var(--nav,52px) + 2rem)}
 }
-/* Trilho dos atos, embaixo de cada cena. */
-.atos{
-  display:flex;align-items:center;gap:1rem;margin-top:1.1rem;
-  font:500 .68rem/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-}
-.atos-barras{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1;max-width:280px}
-.atos-barras i{
-  position:relative;height:3px;border-radius:3px;background:var(--line);overflow:hidden;
-}
-.atos-barras i::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;background:var(--amber);
-  transform-origin:left;transform:scaleX(clamp(0, calc(var(--q,0) * 4 - var(--n)), 1));
-  box-shadow:0 0 8px var(--amber);
-}
-.atos-barras i:nth-child(1){--n:0}.atos-barras i:nth-child(2){--n:1}
-.atos-barras i:nth-child(3){--n:2}.atos-barras i:nth-child(4){--n:3}
-.atos-rotulo b{color:var(--paper);font-weight:600}
 
+/* régua dos atos */
+.atos{display:flex;align-items:stretch;gap:.4rem;margin-top:.9rem}
+.ato{
+  --f:clamp(0, calc((var(--q,0) - var(--de)) / (var(--ate) - var(--de))), 1);
+  flex:1;min-width:0;display:grid;gap:.45rem;padding:.35rem 0 .2rem;
+  border:0;background:none;cursor:pointer;text-align:left;
+  font:500 .68rem/1.2 var(--mono);letter-spacing:.06em;color:var(--muted);
+  transition:color .25s ease;
+}
+.ato::before{
+  content:"";height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--c,var(--amber)) calc(var(--f) * 100%),var(--line) 0);
+}
+.ato span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ato:hover,.ato.atual{color:var(--paper)}
+.ato:focus-visible{outline:2px solid var(--amber);outline-offset:4px;border-radius:2px}
+.ato:nth-child(1){--de:0;--ate:.30}.ato:nth-child(2){--de:.30;--ate:.50}
+.ato:nth-child(3){--de:.50;--ate:.72}.ato:nth-child(4){--de:.72;--ate:1}
+.rever{
+  flex:none;align-self:flex-end;display:inline-flex;align-items:center;gap:.35rem;min-height:2rem;
+  padding:0 .7rem;border:1px solid var(--line);border-radius:999px;background:none;cursor:pointer;
+  font:500 .66rem/1 var(--mono);letter-spacing:.06em;color:var(--muted);
+  transition:color .2s ease,border-color .2s ease,opacity .3s ease;
+}
+.rever:hover{color:var(--paper);border-color:var(--muted)}
+.rever:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.rever svg{width:.8rem;height:.8rem}
+.tocando .rever{opacity:.35;pointer-events:none}
+@media(max-width:640px){
+  .atos{gap:.3rem}
+  .ato{font-size:.62rem;letter-spacing:.02em}
+  .rever{width:2rem;padding:0;justify-content:center}
+  .rever span{display:none}
+}
 /* ── moldura comum ──────────────────────────────────────────────────── */
 .scn{
   position:relative;padding:1.25rem 1.35rem;margin-top:2rem;
@@ -362,13 +366,8 @@
 }
 .lander .estrela{fill:color-mix(in srgb,var(--paper) 34%,transparent)}
 
-@media(prefers-reduced-motion:reduce){
-  [data-anim]{--q:.82}
-  /* sem animação não há o que travar: a cena fica parada ao lado do texto */
-  .pin,:is(.proj,.rise,.palco) > .pin{height:auto}
-  :is(.proj,.rise,.palco) > .pin::after{display:none}
-  .pin-inner{position:static;height:auto;padding-top:0}
-}
+/* Sem JS a cena aparece no estado final; com JS o main.js escreve --q no .cena. */
+.cena{--q:1}
 
 /* Estúdio de Posts */
 #estudio-de-posts{scroll-margin-top:5rem}
