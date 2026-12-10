@@ -89,6 +89,7 @@
   var molasCena = reduce ? [] : [].slice.call(document.querySelectorAll('[data-anim]')).map(function (el) {
     var m = novaMola(el, '--q');
     m.pin = el.closest('.pin');
+    m.inner = el.closest('.pin-inner');
     /* Trilho dos atos: mostra que a cena anda com a rolagem e quanto falta. */
     var inner = el.closest('.pin-inner');
     if (inner) {
@@ -139,10 +140,30 @@
   setTimeout(function () { medeEspinha(); atualizaEspinha(); }, 600);
   setTimeout(function () { medeEspinha(); atualizaEspinha(); }, 1800);
 
+  /* Cenas travadas: o progresso começa quando a trava entra pela parte de
+     baixo da tela (80% da altura) e termina quando o curso acaba e a cena
+     solta. Assim ela já vem montando ao aparecer, nunca vazia. A altura da
+     trava e o ponto onde ela gruda são medidos fora do quadro (resize/load). */
+  function medeCenas() {
+    molasCena.forEach(function (m) {
+      if (!m.inner) return;
+      m.topo = parseFloat(getComputedStyle(m.inner).top) || 0;
+      m.altInner = m.inner.offsetHeight;
+    });
+  }
+  function progressoCena(m) {
+    var r = m.pin.getBoundingClientRect();
+    var curso = r.height - m.altInner;
+    if (curso <= 0) return 0;
+    var inicio = innerHeight * 0.8;
+    var fim = m.topo - curso;
+    return limita((inicio - r.top) / (inicio - fim));
+  }
+
   function mede() {
     if (molaHero && secHero) molaHero.alvo = progresso(secHero);
     molasCena.forEach(function (m) {
-      m.alvo = m.pin ? progresso(m.pin) : 0;
+      m.alvo = m.pin && m.inner ? progressoCena(m) : 0;
     });
   }
 
@@ -169,7 +190,10 @@
 
   addEventListener('scroll', acorda, { passive: true });
   addEventListener('touchmove', acorda, { passive: true });
-  addEventListener('resize', function () { medeEspinha(); atualizaEspinha(); acorda(); });
+  addEventListener('resize', function () { medeEspinha(); atualizaEspinha(); medeCenas(); acorda(); });
+  addEventListener('load', function () { medeCenas(); acorda(); });
+  setTimeout(function () { medeCenas(); acorda(); }, 900);
+  medeCenas();
   mede();
   molas.forEach(function (m) {
     m.atual = m.alvo; m.el.style.setProperty(m.prop, m.atual.toFixed(4));
