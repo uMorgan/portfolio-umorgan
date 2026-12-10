@@ -3,103 +3,185 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171a20">
+  <meta name="theme-color" content="#0d1828">
   <title>uMorganz.Dev — Sites e catálogos em João Pessoa</title>
   <meta name="description" content="Eu sou Morgan, desenvolvedor em João Pessoa. Crio sites a partir de R$ 297, catálogos para vendas pelo WhatsApp e sistemas sob medida.">
   <link rel="canonical" href="https://umorgan.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="uMorganz.Dev — Sites e catálogos em João Pessoa">
-  <meta property="og:description" content="Sites a partir de R$ 297. Veja uma demonstração, compare os preços e fale direto com o Morgan.">
+  <meta property="og:description" content="Sites a partir de R$ 297. Veja uma prévia antes de fechar e fale direto com o Morgan.">
   <meta property="og:url" content="https://umorgan.com.br/">
+  <meta property="og:image" content="https://umorgan.com.br/assets/loja/vitrine-barbearia.webp">
   <link rel="icon" href="/assets/loja/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/loja/loja.css?v=marca-instagram">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+  <link rel="preload" as="image" href="/assets/loja/tela-jm.webp">
+  <link rel="stylesheet" href="/assets/loja/loja.css?v=20261210-sol">
+  <script>document.documentElement.classList.add('js');</script>
   <script src="/assets/loja/studio.js?v=20261204-planos" defer></script>
+  <script src="/assets/loja/loja.js?v=20261210-sol" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
+
+  <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="uMorganz.Dev, início"><img src="/assets/loja/marca-instagram.svg" width="44" height="18" alt=""><span>uMorganz.Dev</span></a>
+      <a class="brand" href="/" aria-label="uMorganz.Dev, início">
+        <svg class="mark" viewBox="0 0 884 364" aria-hidden="true">
+          <path class="mark-chevron" d="M0 65h49l57 59-57 59H0l57-59z"/>
+          <path class="mark-u" d="M115 152h75v73c0 40 22 69 63 69h277c-8 40-34 70-72 70H251c-82 0-136-53-136-136z"/>
+          <path class="mark-m" d="M447 0h84l139 131L802 0h82v364h-77V91L668 229 526 91v164h-79z"/>
+        </svg>
+        <span>uMorganz.Dev</span>
+      </a>
       <nav aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
         <a href="#servicos">Preços</a>
         <a href="#trabalhos">Projetos</a>
         <a href="/portifolio/">Portfólio</a>
       </nav>
-      <a class="button outline header-cta" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">WhatsApp</a>
+      <a class="button zap header-cta" data-magnet href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">WhatsApp</a>
     </div>
   </header>
+
   <main id="conteudo">
-    <section class="hero wrap" aria-labelledby="titulo">
-      <div class="hero-copy">
-        <h1 id="titulo">Seu negócio,<br class="hero-break"> no seu próprio site.</h1>
-        <p class="lead">Um endereço para seus clientes verem o que você oferece, encontrarem sua loja e falarem com você pelo WhatsApp.</p>
-        <div class="actions">
-          <a class="button primary" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">Pedir orçamento</a>
-          <a class="text-link" href="#servicos">Sites a partir de R$ 297</a>
+    <section class="hero" aria-labelledby="titulo">
+      <div class="sun" aria-hidden="true"><div class="sun-disc"></div></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="titulo" class="hero-title">
+            <span class="line"><span>Seu negócio</span></span>
+            <span class="line"><span>no celular de</span></span>
+            <span class="line"><span>quem procura.</span></span>
+          </h1>
+          <p class="lead intro-item">Eu sou o Morgan, desenvolvedor em João Pessoa. Faço o site da sua loja, do seu salão ou do seu serviço, com tudo levando para o seu WhatsApp.</p>
+          <div class="actions intro-item">
+            <a class="button zap" data-magnet href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">Pedir orçamento no WhatsApp</a>
+            <a class="text-link" href="#servicos">Sites a partir de R$ 297</a>
+          </div>
+          <div class="signature intro-item">
+            <img src="/assets/avatar.jpg" width="48" height="48" alt="">
+            <p><strong>Morgan</strong><span>Você fala direto comigo, do orçamento à entrega.</span></p>
+          </div>
         </div>
-        <div class="signature">
-          <img src="/assets/avatar.jpg" width="48" height="48" alt="">
-          <p><strong>Morgan</strong><span>Desenvolvedor em João Pessoa, PB</span></p>
+
+        <div class="showcase" data-showcase>
+          <div class="phone" data-phone>
+            <div class="phone-screen" data-screen>
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="skeleton" aria-hidden="true">
+                <i class="sk sk-bar"></i>
+                <i class="sk sk-title"></i>
+                <i class="sk sk-title short"></i>
+                <i class="sk sk-text"></i>
+                <i class="sk sk-text"></i>
+                <i class="sk sk-button"></i>
+                <i class="sk sk-photo"></i>
+              </div>
+              <img class="shot" data-shot src="/assets/loja/tela-jm.webp" width="600" height="3692" alt="Site da JM Locações no celular: serviços de terraplanagem, fotos das obras e botão de orçamento pelo WhatsApp">
+              <div class="toast" data-toast aria-hidden="true">
+                <span class="toast-icon"></span>
+                <span class="toast-text"><b>WhatsApp</b><span data-toast-text>Oi! Vi o site e queria um orçamento de terraplanagem.</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="site-switch" role="group" aria-label="Escolher site exibido no celular">
+            <button type="button" class="is-active" data-site="0" aria-pressed="true"><b>JM Locações</b><span>Cliente, Solânea</span></button>
+            <button type="button" data-site="1" aria-pressed="false"><b>Linha Fina</b><span>Demonstração</span></button>
+          </div>
         </div>
       </div>
-      <figure class="featured-work">
-        <a class="project-image" href="/demo/barbearia/" aria-label="Abrir a demonstração da Barbearia Linha Fina">
-          <img src="/assets/loja/vitrine-barbearia.webp" width="1000" height="607" alt="Página da Barbearia Linha Fina com foto do espaço e opções de serviços e agendamento" fetchpriority="high">
-        </a>
-        <figcaption>
-          <p><strong>Barbearia Linha Fina</strong><span>Site de demonstração</span></p>
-          <a class="text-link" href="/demo/barbearia/">Experimentar a demonstração</a>
-        </figcaption>
-      </figure>
     </section>
 
-    <section class="section pricing" id="servicos" aria-labelledby="titulo-precos">
+    <section class="steps-section" id="como-funciona" aria-labelledby="titulo-passos">
+      <div class="wrap steps-grid">
+        <div class="steps-intro">
+          <h2 id="titulo-passos" class="reveal-title">Você vê o site antes de fechar.</h2>
+          <p>Nada de pagar no escuro. Eu monto uma prévia com a cara do seu negócio e só depois a gente combina o resto.</p>
+        </div>
+        <ol class="steps" data-steps>
+          <li>
+            <h3>Você me conta do negócio</h3>
+            <p>Pelo WhatsApp mesmo: o que você vende ou atende, onde fica e como o cliente costuma chegar.</p>
+          </li>
+          <li>
+            <h3>Eu monto a prévia</h3>
+            <p>Um link com o seu site funcionando no celular, com sua marca, seus produtos ou serviços e o botão do WhatsApp.</p>
+          </li>
+          <li>
+            <h3>Ajustamos juntos</h3>
+            <p>Você manda fotos, logo, textos e o que quiser mudar. Eu ajusto até ficar do seu jeito.</p>
+          </li>
+          <li>
+            <h3>Seu site vai ao ar</h3>
+            <p>No seu domínio .com.br, com cadeado de segurança e pronto para aparecer no Google.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pricing" id="servicos" aria-labelledby="titulo-precos">
       <div class="wrap">
         <div class="section-intro">
-          <h2 id="titulo-precos">Serviços e preços</h2>
-          <p>O valor de criação é pago uma vez. No Pix, são 50% para começar e 50% na entrega. Combinamos o preço final e o prazo antes do sinal.</p>
+          <h2 id="titulo-precos" class="reveal-title">Serviços e preços</h2>
+          <p>A criação é paga uma vez. No Pix são 50% para começar e 50% na entrega, ou parcelado no cartão. Preço e prazo ficam combinados antes de qualquer pagamento.</p>
         </div>
-        <div class="price-list">
-          <article class="price-item">
-            <h3>Site Essencial</h3>
-            <p>Uma página com sua marca, serviços, fotos, horários, mapa e WhatsApp. Inclui uma rodada de ajustes.</p>
-            <p class="price"><span>A partir de</span><strong>R$ 297</strong></p>
-            <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Site%20Essencial%20a%20partir%20de%20R%24%20297.%20Podemos%20conversar%3F">Pedir Site Essencial</a>
+
+        <div class="plans">
+          <article class="plan plan-main">
+            <div class="plan-head">
+              <h3>Site Essencial</h3>
+              <p class="plan-tag">O mais pedido</p>
+            </div>
+            <p class="plan-desc">Uma página com sua marca, serviços, fotos, horários, mapa e WhatsApp. Inclui uma rodada de ajustes.</p>
+            <p class="price"><span>A partir de</span><strong>R$ <span data-count="297">297</span></strong></p>
+            <p class="plan-card">ou 3x de R$ 109 no cartão</p>
+            <a class="button zap" data-magnet href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Site%20Essencial%20a%20partir%20de%20R%24%20297.%20Podemos%20conversar%3F">Pedir Site Essencial</a>
           </article>
-          <article class="price-item">
-            <h3>Catálogo Digital</h3>
-            <p>Até 20 produtos cadastrados, com fotos, preços, categorias e pedidos pelo WhatsApp.</p>
-            <p class="price"><span>A partir de</span><strong>R$ 597</strong></p>
-            <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Cat%C3%A1logo%20Digital%20a%20partir%20de%20R%24%20597.%20Podemos%20conversar%3F">Pedir Catálogo</a>
-          </article>
-          <article class="price-item">
-            <h3>Site Profissional</h3>
-            <p>Até quatro páginas, galeria e formulário ou botão de WhatsApp. Inclui duas rodadas de ajustes.</p>
-            <p class="price"><span>A partir de</span><strong>R$ 697</strong></p>
-            <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Site%20Profissional%20a%20partir%20de%20R%24%20697.%20Podemos%20conversar%3F">Pedir Site Profissional</a>
-          </article>
-          <article class="price-item">
-            <h3>Sistema Sob Medida</h3>
-            <p>Uma rotina inicial, como painel, automação ou integração simples. Agenda própria, login e pagamentos entram no orçamento conforme o escopo.</p>
-            <p class="price"><span>A partir de</span><strong>R$ 1.997</strong></p>
-            <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20um%20or%C3%A7amento%20para%20um%20sistema%20sob%20medida%2C%20a%20partir%20de%20R%24%201.997.">Conversar sobre um sistema</a>
-          </article>
+
+          <div class="plan-list">
+            <article class="plan">
+              <div>
+                <h3>Catálogo Digital</h3>
+                <p class="plan-desc">Até 20 produtos com fotos, preços, categorias e pedido pelo WhatsApp.</p>
+              </div>
+              <p class="price"><span>A partir de</span><strong>R$ <span data-count="597">597</span></strong></p>
+              <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Cat%C3%A1logo%20Digital%20a%20partir%20de%20R%24%20597.%20Podemos%20conversar%3F">Pedir Catálogo</a>
+            </article>
+            <article class="plan">
+              <div>
+                <h3>Site Profissional</h3>
+                <p class="plan-desc">Até quatro páginas, galeria e formulário ou botão de WhatsApp. Duas rodadas de ajustes.</p>
+              </div>
+              <p class="price"><span>A partir de</span><strong>R$ <span data-count="697">697</span></strong></p>
+              <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Tenho%20interesse%20no%20Site%20Profissional%20a%20partir%20de%20R%24%20697.%20Podemos%20conversar%3F">Pedir Site Profissional</a>
+            </article>
+            <article class="plan">
+              <div>
+                <h3>Sistema Sob Medida</h3>
+                <p class="plan-desc">Painel, automação ou integração simples. Agenda própria, login e pagamentos entram conforme o escopo.</p>
+              </div>
+              <p class="price"><span>A partir de</span><strong>R$ <span data-count="1997">1.997</span></strong></p>
+              <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20um%20or%C3%A7amento%20para%20um%20sistema%20sob%20medida%2C%20a%20partir%20de%20R%24%201.997.">Conversar sobre um sistema</a>
+            </article>
+          </div>
         </div>
 
         <div class="billing" id="pagamento">
-          <h3>Custos depois da entrega</h3>
+          <h3>Depois da entrega</h3>
           <dl class="billing-grid">
             <div>
-              <dt>Hospedagem de site estático</dt>
-              <dd><strong>Sem mensalidade no plano gratuito</strong><p>Publicação e conexão padrão ao domínio estão inclusas nos pacotes de site e catálogo. A hospedagem fica gratuita enquanto o projeto couber no plano da Cloudflare. Se um sistema exigir infraestrutura paga, o custo entra na proposta.</p></dd>
+              <dt>Hospedagem</dt>
+              <dd><strong>Sem mensalidade</strong><p>Publicação e conexão ao domínio estão inclusas nos pacotes de site e catálogo. A hospedagem fica gratuita enquanto o projeto couber no plano da Cloudflare. Se um sistema exigir infraestrutura paga, o custo entra na proposta.</p></dd>
             </div>
             <div>
               <dt>Domínio .com.br</dt>
-              <dd><strong>R$ 40 por ano no Registro.br</strong><p>O endereço fica no seu nome e você paga direto ao registrador. Se já tem domínio, podemos usar o mesmo.</p></dd>
+              <dd><strong>R$ 40 por ano</strong><p>O endereço fica no seu nome e você paga direto ao Registro.br. Se já tem domínio, usamos o mesmo.</p></dd>
             </div>
             <div>
               <dt>Manutenção opcional</dt>
-              <dd><strong>R$ 149 por ano</strong><p>Uma revisão anual e até dois ajustes simples de texto, foto ou horário, de até 15 minutos cada. A renovação é combinada com você.</p><a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20saber%20mais%20sobre%20a%20manuten%C3%A7%C3%A3o%20anual%20de%20R%24%20149.">Consultar manutenção</a></dd>
+              <dd><strong>R$ 149 por ano</strong><p>Uma revisão anual e até dois ajustes simples de texto, foto ou horário, de até 15 minutos cada.</p><a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20saber%20mais%20sobre%20a%20manuten%C3%A7%C3%A3o%20anual%20de%20R%24%20149.">Consultar manutenção</a></dd>
             </div>
           </dl>
           <p class="billing-example">O Site Essencial com um .com.br novo fica a partir de <strong>R$ 337 no primeiro ano</strong>, ou <strong>R$ 486 com manutenção</strong>.</p>
@@ -107,49 +189,77 @@
 
         <details class="extras">
           <summary>Ver serviços adicionais</summary>
-          <dl>
-            <div><dt>Configuração de domínio e HTTPS para site existente</dt><dd>R$ 120</dd></div>
-            <div><dt>Integração com agenda externa</dt><dd>A partir de R$ 197</dd></div>
-          </dl>
-          <p>Assinaturas de serviços externos, quando necessárias, aparecem separadas no orçamento.</p>
-          <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20um%20or%C3%A7amento%20para%20um%20servi%C3%A7o%20adicional.">Consultar adicionais</a>
+          <div class="extras-body">
+            <dl>
+              <div><dt>Configuração de domínio e HTTPS para site existente</dt><dd>R$ 120</dd></div>
+              <div><dt>Integração com agenda externa</dt><dd>A partir de R$ 197</dd></div>
+            </dl>
+            <p>Assinaturas de serviços externos, quando necessárias, aparecem separadas no orçamento.</p>
+            <a class="text-link" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Quero%20um%20or%C3%A7amento%20para%20um%20servi%C3%A7o%20adicional.">Consultar adicionais</a>
+          </div>
         </details>
       </div>
     </section>
 
-    <section class="section wrap projects" id="trabalhos" aria-labelledby="titulo-projetos">
-      <div class="section-intro">
-        <h2 id="titulo-projetos">Meus projetos</h2>
-        <a class="text-link" href="/portifolio/">Ver portfólio completo</a>
-      </div>
-      <div class="project-list">
-        <article>
-          <h3>Qual o Filme de Hoje?</h3>
-          <p>Aplicação web para descobrir o que assistir.</p>
-          <a class="text-link" href="https://filmes.umorgan.com.br/">Abrir site de filmes</a>
-        </article>
-        <article>
-          <h3>Estúdio de Posts</h3>
-          <p>Ferramenta para pesquisar, editar e exportar capas e carrosséis.</p>
-          <a class="text-link" href="https://estudio.umorgan.com.br/">Abrir Estúdio de Posts</a>
-        </article>
+    <section class="projects" id="trabalhos" aria-labelledby="titulo-projetos">
+      <div class="wrap">
+        <div class="section-intro">
+          <h2 id="titulo-projetos" class="reveal-title">Projetos no ar</h2>
+          <a class="text-link" href="/portifolio/">Ver portfólio completo</a>
+        </div>
+        <div class="work-grid">
+          <a class="work" href="https://jm.umorgan.com.br/">
+            <div class="work-screen"><img src="/assets/loja/tela-jm.webp" width="600" height="3692" alt="" loading="lazy"></div>
+            <div class="work-text">
+              <h3>JM Locações</h3>
+              <p>Terraplanagem e aluguel de máquinas em Solânea. Site com serviços, fotos das obras e orçamento pelo WhatsApp.</p>
+              <span class="text-link">Abrir o site</span>
+            </div>
+          </a>
+          <a class="work" href="/demo/barbearia/">
+            <div class="work-screen"><img src="/assets/loja/tela-barbearia.webp" width="600" height="3474" alt="" loading="lazy"></div>
+            <div class="work-text">
+              <h3>Barbearia Linha Fina</h3>
+              <p>Demonstração com serviços, galeria e um agendamento que você pode testar.</p>
+              <span class="text-link">Experimentar a demonstração</span>
+            </div>
+          </a>
+        </div>
+        <div class="project-list">
+          <article>
+            <h3>Qual o Filme de Hoje?</h3>
+            <p>Aplicação web para descobrir o que assistir.</p>
+            <a class="text-link" href="https://filmes.umorgan.com.br/">Abrir site de filmes</a>
+          </article>
+          <article>
+            <h3>Estúdio de Posts</h3>
+            <p>Ferramenta para pesquisar, editar e exportar capas e carrosséis.</p>
+            <a class="text-link" href="https://estudio.umorgan.com.br/">Abrir Estúdio de Posts</a>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="contact" id="orcamento" aria-labelledby="titulo-orcamento">
+      <div class="sun sun-low" aria-hidden="true"><div class="sun-disc"></div></div>
       <div class="wrap contact-inner">
-        <div>
-          <h2 id="titulo-orcamento">Vamos conversar?</h2>
-          <p>Me diga o que você vende ou atende e o que gostaria de resolver com o site. Eu explico o que cabe no projeto e mando o orçamento.</p>
-        </div>
-        <a class="button primary" href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">Falar com Morgan no WhatsApp</a>
+        <h2 id="titulo-orcamento" class="reveal-title">Vamos colocar seu negócio no ar?</h2>
+        <p>Me diga o que você vende ou atende e o que gostaria de resolver com o site. Eu explico o que cabe no projeto e mando o orçamento.</p>
+        <a class="button zap big" data-magnet href="https://wa.me/5583991234432?text=Oi%2C%20Morgan%21%20Vi%20seu%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20neg%C3%B3cio.">Falar com o Morgan no WhatsApp</a>
       </div>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <a class="brand" href="/" aria-label="uMorganz.Dev, início"><img src="/assets/loja/marca-instagram.svg" width="44" height="18" alt=""><span>uMorganz.Dev</span></a>
-    <p>Morgan · João Pessoa, PB</p>
+    <a class="brand" href="/" aria-label="uMorganz.Dev, início">
+      <svg class="mark" viewBox="0 0 884 364" aria-hidden="true">
+        <path d="M0 65h49l57 59-57 59H0l57-59z"/>
+        <path d="M115 152h75v73c0 40 22 69 63 69h277c-8 40-34 70-72 70H251c-82 0-136-53-136-136z"/>
+        <path d="M447 0h84l139 131L802 0h82v364h-77V91L668 229 526 91v164h-79z"/>
+      </svg>
+      <span>uMorganz.Dev</span>
+    </a>
+    <p>Feito em João Pessoa, onde o sol nasce primeiro.</p>
     <a class="text-link" href="/portifolio/">Portfólio</a>
   </footer>
 </body>
