@@ -1,12 +1,11 @@
 /* Abertura da marca uMorganz.Dev, igual na loja e no portfólio.
    As peças da logo se desenham, o fio carrega e a logo voa até a barra (FLIP).
-   Roda uma vez por sessão; tem temporizador de segurança para nunca prender a página.
+   Roda em todo carregamento (pula só em links com #seção); tem temporizador de segurança para nunca prender a página.
    Ao terminar (ou ao começar o voo) dispara "marca:pousou" no document.
    Precisa de: #abertura com .pc e #abertura-logo; destino em #marca .logo. */
 (function () {
   'use strict';
   var root = document.documentElement;
-  var CHAVE = 'umorgan-abertura';
   var avisou = false;
   function avisa() {
     if (avisou) return;
@@ -15,9 +14,15 @@
     document.dispatchEvent(new Event('marca:pousou'));
   }
 
-  var jaViu = false;
-  try { jaViu = sessionStorage.getItem(CHAVE) === '1'; sessionStorage.setItem(CHAVE, '1'); } catch (e) { /* modo privado */ }
+  // Toda abertura (inclusive refresh) começa do topo e com a logo carregando.
+  // Só pula quando o link aponta para uma seção (#precos etc.).
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var jaViu = !!location.hash && location.hash.length > 1;
   if (jaViu) root.classList.add('sem-abertura');
+  else {
+    window.scrollTo(0, 0);
+    addEventListener('load', function () { if (!avisou) window.scrollTo(0, 0); });
+  }
 
   function iniciar() {
     var abertura = document.getElementById('abertura');

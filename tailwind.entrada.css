@@ -1,0 +1,5 @@
+/* Gera assets/tailwind.css (antes vinha do CDN e recompilava no navegador):
+   npx @tailwindcss/cli -i tailwind.entrada.css -o assets/tailwind.css --minify */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@source "./main.js";

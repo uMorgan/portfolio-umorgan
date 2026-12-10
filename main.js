@@ -26,73 +26,9 @@
 
   /* A abertura da marca fica em assets/marca/abertura.js (igual à da loja). */
 
-  /* ── rolagem suave ────────────────────────────────────────────────────
-     Medido no equipamento real: passo de 233px por volta da roda, 60fps, e o
-     Windows com efeitos de animação desligados. Essa última parte faz o Chrome
-     desativar a própria rolagem suave — cada volta TELEPORTA a página 233px,
-     mais de um quarto da tela, sem interpolação nenhuma.
-
-     Por isso o motor volta. Antes eu o havia tirado por ver que o site de
-     referência não usa nenhum: o que eu não sabia é que ele depende da rolagem
-     suave nativa do navegador, que nesta máquina está desligada. Sem o motor,
-     nada aqui pode parecer liso.
-
-     Com 60fps confirmados, o risco de o motor ficar pior que o nativo não se
-     aplica. Ainda assim ele desiste sozinho se um trecho demorar demais. */
-  var rolagem = (function () {
-    if (!fino) return null;
-    var alvoY = scrollY, atualY = scrollY, andando = false, nosso = false;
-    var ATRITO = 0.11;
-    var desistiu = false, inicio = 0;
-
-    function teto() { return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
-    function abandona() {
-      desistiu = true; andando = false;
-      removeEventListener('wheel', naRoda, { passive: false });
-    }
-    function passo(t) {
-      if (!inicio) inicio = t;
-      if (t - inicio > 1600 && Math.abs(alvoY - atualY) > 30) { abandona(); return; }
-      var falta = alvoY - atualY;
-      if (Math.abs(falta) < 0.4) { atualY = alvoY; andando = false; inicio = 0; }
-      else { atualY += falta * ATRITO; requestAnimationFrame(passo); }
-      nosso = true; scrollTo(0, atualY); nosso = false;
-    }
-    function liga() { if (!andando && !desistiu) { andando = true; requestAnimationFrame(passo); } }
-
-    /* deltaMode 1 = linhas, 2 = páginas. Nesta máquina vem em pixels, mas
-       outros equipamentos reportam diferente. */
-    function emPixels(e) {
-      if (e.deltaMode === 1) return e.deltaY * 18;
-      if (e.deltaMode === 2) return e.deltaY * innerHeight;
-      return e.deltaY;
-    }
-    /* O equipamento manda 233px por volta — mais de um quarto da tela de 848px.
-       Bom para atravessar a página, péssimo para ler: o texto pula três linhas
-       por volta. Com 0.55 o passo cai para ~128px, e uma tela cheia de texto
-       passa a levar ~6,6 voltas em vez de 3,6. É a faixa confortável de
-       leitura, e é o mesmo passo que a maioria dos mouses entrega de fábrica. */
-    var FATOR = 0.55;
-
-    function naRoda(e) {
-      if (desistiu || e.ctrlKey || e.defaultPrevented) return;
-      e.preventDefault();
-      alvoY = Math.max(0, Math.min(teto(), alvoY + emPixels(e) * FATOR));
-      liga();
-    }
-    addEventListener('wheel', naRoda, { passive: false });
-    addEventListener('scroll', function () {
-      if (!nosso && !andando) { alvoY = atualY = scrollY; }
-    }, { passive: true });
-
-    return {
-      ativo: function () { return !desistiu; },
-      scrollToY: function (y) {
-        alvoY = Math.max(0, Math.min(teto(), y));
-        liga();
-      }
-    };
-  })();
+  /* Rolagem nativa. O antigo motor segurava a roda do mouse (preventDefault)
+     e reduzia cada volta a 55%: a página parecia presa. O navegador faz melhor. */
+  var rolagem = null;
 
   /* ── navegação suave por ancoras (funciona em todos os dispositivos) ─── */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -133,11 +69,9 @@
     return m;
   }
 
-  /* Mola longa de propósito. Com 0.16 o valor colava no scroll e a cena
-     passava junto com a página. Em 0.045 ela fica para trás e SEGUE TOCANDO
-     por ~1,2s depois que a rolagem para — é isso que dá tempo de ver a
-     animação sem precisar alongar o curso e transformar a página em ladeira. */
-  var PERSEGUE = fino ? 0.045 : 0.085;
+  /* Mola curta: a cena acompanha a rolagem com um leve amortecimento.
+     A antiga (0.045) ficava ~1,2s atrás da página e dava a sensação de travado. */
+  var PERSEGUE = fino ? 0.14 : 0.16;
   var PARADO = 0.0005;
 
   function limita(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -280,10 +214,11 @@
     /* A posição vai por variável, não por transform inline: inline venceria a
        regra do estado de clique e o encolhimento nunca apareceria. */
     addEventListener('pointermove', function (e) {
-      el.classList.add('ativo');
+      if (!el.classList.contains('ativo')) el.classList.add('ativo');
       el.style.setProperty('--x', e.clientX + 'px');
       el.style.setProperty('--y', e.clientY + 'px');
-      el.classList.toggle('perto', !!(e.target.closest && e.target.closest(alvo)));
+      var perto = !!(e.target.closest && e.target.closest(alvo));
+      if (perto !== el.classList.contains('perto')) el.classList.toggle('perto', perto);
     }, { passive: true });
 
     addEventListener('pointerdown', function () { el.classList.add('clique'); }, { passive: true });

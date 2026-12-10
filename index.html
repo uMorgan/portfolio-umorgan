@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Chivo:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="/assets/tailwind.css?v=20261210">
 <link rel="icon" href="/assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/marca/marca.css?v=20261210">
 <noscript><style>.abertura{display:none}</style></noscript>
-<script src="/assets/marca/abertura.js?v=20261210"></script>
+<script src="/assets/marca/abertura.js?v=20261211"></script>
 <link rel="stylesheet" href="styles.css?v=20261210-marca">
 <link rel="stylesheet" href="scenes.css?v=20261210-lado">
 </head>
@@ -31,7 +31,7 @@
 <!-- Cursor: anel com pequeno atraso + ponto exato. Só em ponteiro fino. -->
 <div id="cursor" class="cursor" aria-hidden="true"><i class="anel"></i><i class="ponto"></i></div>
 
-<!-- Abertura da marca: igual à da loja (assets/marca/abertura.js). Uma vez por sessão. -->
+<!-- Abertura da marca: igual à da loja (assets/marca/abertura.js). -->
 <div id="abertura" class="abertura" aria-hidden="true">
   <svg id="abertura-logo" class="abertura-logo" viewBox="0 0 78 44" fill="none"
        stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
@@ -45,7 +45,7 @@
   </svg>
   <div class="abertura-fio"><i></i></div>
 </div>
-<header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--ink)_94%,transparent)] backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--ink)_97%,transparent)]">
   <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-3.5 sm:px-10">
     <a href="#topo" id="marca" class="flex items-center gap-2.5 no-underline flex-none" aria-label="uMorgan, início">
       <svg class="logo" viewBox="0 0 78 44" fill="none" stroke="currentColor" stroke-width="3.4"
@@ -832,7 +832,7 @@
       </div>
 
       <!-- Carousel Viewport & Track -->
-      <div class="relative mt-8 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--ink-2)]/60 p-5 sm:p-7 backdrop-blur-md shadow-2xl">
+      <div class="relative mt-8 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--ink-2)]/80 p-5 sm:p-7 shadow-2xl">
         <!-- Glow accents behind carousel -->
         <div class="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[var(--amber)]/10 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-[var(--cyan)]/10 blur-3xl" aria-hidden="true"></div>
@@ -1154,6 +1154,6 @@
   ✓ E-mail copiado para a área de transferência!
 </div>
 
-<script src="main.js?v=20261210"></script>
+<script src="main.js?v=20261211"></script>
 </body>
 </html>
