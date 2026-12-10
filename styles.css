@@ -700,3 +700,33 @@ body.menu-aberto {
   transition:background .25s ease,color .25s ease}
 .sites-cta:hover,.sites-cta:focus-visible{background:var(--amber);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.site-janela,.site-janela img{transition:none}.site:hover .site-janela{transform:none}.site:hover img{transform:none}}
+/* Hero: resultados e currículo para triagem rápida */
+.hero-nums{margin-top:1.6rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:640px}
+.hero-nums>div{padding:.85rem .9rem .85rem 0}
+.hero-nums>div+div{padding-left:.9rem;border-left:1px solid var(--line)}
+.hero-nums dt{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1;color:var(--paper);white-space:nowrap}
+.hero-nums dd{margin:.4rem 0 0;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.hero-acoes{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem}
+.hero-cv{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.15rem;background:var(--amber);color:var(--ink);font-weight:500;border-radius:2px;text-decoration:none;transition:filter .2s}
+.hero-cv:hover{filter:brightness(1.08)}
+.hero-link{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--paper);text-underline-offset:4px}
+.hero-link:hover{text-decoration:underline;color:var(--amber)}
+.hero-status{margin-top:1.4rem}
+@media (max-width:1023px){
+  .hero-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-nums>div:nth-child(3){padding-left:0;border-left:0}
+  .hero-nums>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+#scene h1{font-size:clamp(2.2rem,4vw,4.4rem);max-width:17ch}
+#scene .hero-sub{margin-top:1.25rem}
+@media (max-height:820px) and (min-width:1024px){
+  #scene h1{font-size:clamp(2.2rem,3.4vw,3.6rem)}
+  .hero-nums{margin-top:1.1rem}
+  .hero-acoes{margin-top:1rem}
+  .hero-status{margin-top:.9rem}
+}
+@media (max-width:1023px){
+  #scene{height:auto}
+  #scene>div{position:relative;height:auto;overflow:visible;padding:6.5rem 0 3.5rem}
+  #scene .stage{display:none}
+}
